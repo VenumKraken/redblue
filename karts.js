@@ -42,7 +42,7 @@ const backs={};
 function backImg(t,i){
   const l=R.tenue(t,i),k=t+''+i+JSON.stringify(l);if(backs[k])return backs[k];
   const m=R.img(t,i);if(!m.complete||!m.naturalWidth)return null;
-  const cv=document.createElement('canvas');cv.width=240;cv.height=320;const g=cv.getContext('2d');g.drawImage(m,0,0,240,320);g.globalCompositeOperation='source-atop';g.fillStyle=BACK[l.perso]||HAIR[i];g.beginPath();
+  const cv=document.createElement('canvas');cv.width=240;cv.height=320;const g=cv.getContext('2d');g.drawImage(m,0,0,240,320);g.globalCompositeOperation='source-atop';g.fillStyle=BACK[l.perso]||HAIR[i%5];g.beginPath();
   if(l.perso==='astronaute')g.roundRect(26,112,188,116,50);else if(l.perso==='lion'||l.perso==='alien')g.roundRect(46,120,148,108,54);else g.roundRect(60,l.chapeau?126:108,120,l.chapeau?98:116,[20,20,58,58]);g.fill();return backs[k]=cv;
 }
 R.backImg=backImg;
