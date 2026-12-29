@@ -21,7 +21,7 @@ const G=R.games.foot={
   title:'Le grand match',short:'le foot',pitch:'5 contre 5 ! Passe, dribble et tire. L\'équipe qui a le plus de buts à la fin gagne.',action:'Tirer',second:'Passe',secondKeys:['Digit0','Numpad0','KeyO'],state:null,
   get fields(){return[{k:'players',label:'Joueurs',o:[['1','1 joueur + robots'],['2','2 joueurs (clavier)']]},{k:'level',label:'Difficulté',o:[['facile','Facile'],['normal','Normal'],['difficile','Difficile']]},{k:'time',label:'Durée',o:[['2','2 minutes'],['3','3 minutes'],['5','5 minutes']]},{k:'post',label:'Ton poste',o:[['0','Attaquant du haut'],['1','Attaquant du bas'],['2','Milieu'],['3','Défenseur']]}]},
   help:[['Le but',['Marque plus de buts que l\'autre équipe avant la fin du temps.','En cas d\'égalité, c\'est le <b>but en or</b> : le prochain but gagne le match !']],
-    ['Les pièces',['Chaque but de ton équipe rapporte <b>5 pièces</b>.','Tu gagnes encore <b>5 pièces</b> si tu gagnes le match. Dépense-les dans la boutique !']],
+    ['Les pièces',['Chaque but de ton équipe rapporte <b>50 pièces</b>.','Tu gagnes encore <b>5 pièces</b> si tu gagnes le match. Dépense-les dans la boutique !']],
     ['Les touches',['Joueur 1 : <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> pour bouger, <kbd>Espace</kbd> pour tirer, <kbd>0</kbd> (ou <kbd>O</kbd>) pour passer, <kbd>H</kbd> pour tacler','Joueur 2 : <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> pour bouger, <kbd>Entrée</kbd> pour tirer (et pour tacler sans le ballon), <kbd>Maj</kbd> de droite pour passer','Quand un coéquipier a le ballon : la touche de passe <b>demande la passe</b> à ton coéquipier.','Téléphone ou tablette : le rond à gauche pour bouger, les boutons « Tirer » et « Passe ». Sans le ballon, « Tirer » fait un tacle','Pause : <kbd>M</kbd>']],
     ['Les astuces',['Tu joues <b>un seul joueur</b>, celui avec le <b>rond jaune</b>, pendant tout le match. Tu choisis ton poste avant de jouer.','Le joueur 2 a le même poste dans l\'autre clan.','Tes coéquipiers jouent tout seuls : démarque-toi et demande la passe !','En tirant, appuie vers le haut ou vers le bas pour viser un coin du but.','Le ballon rebondit sur les bords : il n\'y a pas de touche ni de corner.','Le gardien joue tout seul.']]],
   init(o,s){
@@ -54,7 +54,7 @@ const G=R.games.foot={
   goal(t){
     const S=this.state,u=S.ball.last;S.score[t]++;const own=u.t!==t;if(!own)u.goals++;
     S.msg=[`BUT !`,own?'Contre son camp !':`${R.nm(u.t,u.i)} a marqué !`];
-    if(t===R.me()||S.two){S.won+=5;R.bank.coins+=5;R.saveBank();S.msg.push('+5 pièces')} /* chaque but de ton équipe rapporte 5 pièces */S.after=1-t;S.wait=2.4;S.ball.own=null;S.ball.vx*=.15;S.ball.vy*=.15;
+    if(t===R.me()||S.two){S.won+=50;R.bank.coins+=50;R.saveBank();S.msg.push('+50 pièces')} /* chaque but de ton équipe rapporte 50 pièces */S.after=1-t;S.wait=2.4;S.ball.own=null;S.ball.vx*=.15;S.ball.vy*=.15;
     for(let k=0;k<70;k++)S.C.push({x:goalX(t),y:CY,vx:-dir(t)*Math.random()*420,vy:(Math.random()-.5)*560,l:1+Math.random()*1.4,c:['#ffd21f','#fff',t?'#3f8cff':'#ff4a4a'][k%3]});
     R.tone([[523,0,.14],[659,.13,.14],[784,.26,.14],[1047,.39,.4]],'triangle');
     if(S.gold)S.end=true;

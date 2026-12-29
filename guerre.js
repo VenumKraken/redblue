@@ -1,8 +1,9 @@
 // Jeu de guerre : la bataille de peinture, 5 contre 5
 {
-const R=window.RVB,T=40,W=30,H=16,GOAL=20,PAINT=['#e0232e','#1558e6'];
+const R=window.RVB,T=40,W=30,H=16,GOAL=20,PAINT=['#e0232e','#1558e6'],VAL=25; // un éliminé lâche 2 pièces de 25, donc 50
+
 // armes : voir R.ARMES dans boutique.js. Le joueur en emporte 2, choisies à la boutique (arme0 = touche O, arme1 = touche I)
-const A_=R.ARMES,arms=human=>{const j=R.bank.looks.jeu||{};return human?[R.armeStat(A_[j.arme0]?j.arme0:'pistolet'),R.armeStat(A_[j.arme1]?j.arme1:'canon')]:[A_.pistolet,A_.canon]};
+const A_=R.ARMES,arms=human=>{const j=R.bank.looks.jeu||{};return human?[R.armeStat(A_[j.arme0]?j.arme0:'pistolet'),R.armeStat(A_[j.arme1]?j.arme1:'canon')]:R.botArmes()};
 const weapon=(c,a,t)=>{for(const q of a.p){c.fillStyle=q[1]==='T'?PAINT[t]:q[1];c.fill(q[2]||=new Path2D(q[0]))}};
 const ultOn=u=>!!u.ults?.[u.w],lifeCol=v=>v>50?'#39c46b':v>25?'#ffb52e':'#ff3b4a';
 function icon(c,k,x,y,t,arm){
@@ -45,14 +46,14 @@ function nextPow(){
 }
 const has=(u,k)=>u.pow===k&&u.powT>0;
 const SH=3,SHC=12,safe=u=>has(u,'bouclier')||u.sh>0; // bouclier de l'inventaire : durée et recharge (s)
-const spawn=u=>{u.x=u.t?W*T-T*.9:T*.9;u.y=105+u.i*108;u.hp=100;u.fx=u.t?-1:1;u.fy=0;u.inv=1.6;u.pow=null;u.powT=0;u.w=0;u.am=u.arm.map(w=>w.ammo);u.ammo=u.arm[0].ammo;u.load=0;/* le joueur garde son ULTIME quand il est éliminé */if(u.human&&u.ults?.includes(true)){u.w=u.ults.indexOf(true);u.ammo=u.arm[u.w].ammo;u.armed=false}else u.ults=[false,false];u.band=1;u.heal=0;u.sh=0;u.shc=0;u.slot=-1;u.think=0};
+const spawn=u=>{if(!u.human)u.arm=R.botArmes(); /* un robot revient avec de nouvelles armes */u.x=u.t?W*T-T*.9:T*.9;u.y=105+u.i*108;u.hp=100;u.fx=u.t?-1:1;u.fy=0;u.inv=1.6;u.pow=null;u.powT=0;u.w=0;u.am=u.arm.map(w=>w.ammo);u.ammo=u.arm[0].ammo;u.load=0;/* le joueur garde son ULTIME quand il est éliminé */if(u.human&&u.ults?.includes(true)){u.w=u.ults.indexOf(true);u.ammo=u.arm[u.w].ammo;u.armed=false}else u.ults=[false,false];u.band=1;u.heal=0;u.sh=0;u.shc=0;u.slot=-1;u.think=0};
 
 const G=R.games.guerre={
   title:'Bataille de peinture',pitch:'5 contre 5 ! Vide la barre de vie des adversaires avec ta peinture. La première équipe à 20 points gagne.',action:'Tirer',second:'Recharger',state:null,
   fields:[{k:'players',label:'Joueurs',o:[['1','1 joueur + robots'],['2','2 joueurs (clavier)']]},{k:'level',label:'Difficulté',o:[['facile','Facile'],['normal','Normal'],['difficile','Difficile']]}],
   short:'la guerre',
   help:[['Le but',['La première équipe à <b>20 points</b> gagne.','Chacun a <b>100 de vie</b>. Quand la barre d\'un adversaire est vide, il retourne à sa base et tu marques 1 point.','Si tu élimines quelqu\'un, ta vie redevient <b>pleine</b>.']],
-    ['Les pièces',['Tu gagnes <b>5 pièces</b> à chaque victoire.','Un adversaire que <b>tu</b> élimines se transforme en <b>2 pièces</b> qui viennent directement à toi !','Dépense-les dans la boutique !']],
+    ['Les pièces',['Tu gagnes <b>5 pièces</b> à chaque victoire.','Un adversaire que <b>tu</b> élimines te donne <b>50 pièces</b> : elles viennent directement à toi !','Dépense-les dans la boutique !']],
     ['Ton inventaire',['<kbd>O</kbd> <b>Pistolet</b> : 10 tirs rapides, 34 de dégâts, puis l\'ULTIME.','<kbd>I</kbd> <b>Gros canon</b> : 4 gros tirs lents, 60 de dégâts, et il éclabousse autour. Puis l\'ULTIME aussi !','<kbd>P</kbd> <b>Bandage</b> : il te rend <b>50 de vie</b> en 1 seconde. Tu en as un à chaque retour en jeu.','<kbd>U</kbd> <b>Bouclier</b> : rien ne peut te toucher pendant <b>3 secondes</b>, même l\'ULTIME. Il se recharge en 12 secondes.','Joueur 2 : <kbd>8</kbd> pistolet, <kbd>9</kbd> canon, <kbd>0</kbd> bandage, <kbd>7</kbd> bouclier. Tu peux aussi toucher les cases à l\'écran.','Dans la <b>boutique</b>, tu peux acheter 6 autres armes. Tu les gardes toutes, et tu choisis les 2 que tu emportes (touches O et I).','Améliore tes armes jusqu\'au <b>niveau 10</b> : plus de dégâts, plus de tirs et une recharge plus rapide.','<b>Toutes les armes</b> ont un ULTIME : vide ton arme, et il est prêt. Chaque arme garde le sien, tu peux donc en avoir 2 en réserve !']],
     ['Les touches',['Joueur 1 : <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> pour bouger, <kbd>Espace</kbd> pour tirer','Joueur 2 : <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> pour bouger, <kbd>Entrée</kbd> pour tirer','Seul, tu peux utiliser les touches du joueur 1 ou du joueur 2.','Téléphone ou tablette : le rond à gauche pour bouger, le bouton jaune pour tirer','Recharger : <kbd>E</kbd> pour le joueur 1, <kbd>Maj</kbd> de droite pour le joueur 2, ou le bouton « Recharger » sur téléphone','Pause : <kbd>M</kbd>']],
     ['Les astuces',['Si tu es éliminé avant de tirer ton <b>ULTIME</b>, tu le gardes : il est prêt dès que tu reviens.','Tu es le personnage avec le <b>rond jaune</b> sous les pieds.','Recharger prend 1,5 seconde pour le pistolet et 2,2 secondes pour le canon. Tu ne peux pas tirer pendant ce temps.','Après le dernier tir de ton arme, tu as un tir <b>ULTIME</b> : relâche, vise et tire ! Il élimine en <b>un seul coup</b> tous ceux qu\'il touche. Le bouclier protège quand même.','Après l\'ULTIME, ton arme se recharge tout seul. Recharge plutôt à l\'abri !','Cache-toi derrière les caisses : la peinture ne passe pas.','Attrape l\'étoile : elle donne un <b>pouvoir différent à chaque fois</b> !']],['Les pouvoirs',['<b>Triple tir</b> : 3 peintures à la fois.','<b>Super vitesse</b> : tu cours beaucoup plus vite.','<b>Bouclier</b> : la peinture ne te fait rien.','<b>Peinture géante</b> : une grosse boule qui éclabousse tout autour.','<b>Tir rapide</b> : tu tires à toute vitesse, sans vider ton arme.','<b>Invisible</b> : les robots ne te voient plus.','<b>Gel</b> : toute l\'équipe adverse est bloquée 3 secondes.']]],
@@ -64,14 +65,14 @@ const G=R.games.guerre={
   save(){return{score:this.state.score}},
   touch(e,b){
     const S=this.state;if(e.inv>0||safe(e)||S.over)return;
-    const dmg=Math.min(e.hp,b.dmg||34);e.hp-=dmg;if(e.human||b.u.human){R.tone([[200,0,.1]],'sawtooth');if(e.hp>0)S.P.push({x:e.x,y:e.y-62,s:'-'+dmg,l:.6})}
+    const dmg=Math.min(e.hp,Math.round((b.dmg||34)*R.force(b.u)));e.hp-=dmg;if(e.human||b.u.human){R.tone([[200,0,.1]],'sawtooth');if(e.hp>0)S.P.push({x:e.x,y:e.y-62,s:'-'+dmg,l:.6})}
     if(e.hp>0)return;
     e.dead=3;e.by=b.u;S.feed.push({a:b.u,b:e,l:5});if(S.feed.length>4)S.feed.shift();
     // éliminé par un vrai joueur : il se transforme en pièces qui volent vers ce joueur
     if(b.u.human&&b.u.dead<=0&&b.u.hp<100){b.u.hp=100;S.P.push({x:b.u.x,y:b.u.y-85,s:'Vie pleine !',l:1.2})} // éliminer quelqu'un redonne toute la vie
     if(b.u.human)for(const k of[-1,1]){const x=e.x+k*17;S.coins.push({x:at(x,e.y)?e.x:x,y:e.y+4,age:0,u:b.u})}splat(e.x,e.y,b.t,30);S.score[b.t]++;b.u.hits++;S.P.push({x:e.x,y:e.y-20,s:'SPLASH !',l:1});
     if(S.score[b.t]>=GOAL){
-      this.grab(S.coins.length);S.coins=[]; // fin du match : les pièces restantes sont pour toi
+      this.grab(S.coins.length*VAL);S.coins=[]; // fin du match : les pièces restantes sont pour toi
       const m=S.U.filter(u=>u.t===b.t).sort((p,q)=>q.hits-p.hits)[0];S.over={win:S.two||b.t===R.me(),title:`Les ${R.esc(R.TEAM[b.t])} gagnent !`,text:`${S.score[b.t]} à ${S.score[1-b.t]}. Meilleur joueur : ${R.esc(R.nm(m.t,m.i))} (${m.hits} points)${S.gold?`. Pièces ramassées : ${S.gold}`:''}`}}
   },
   grab(n){if(!n)return;this.state.gold+=n;R.bank.coins+=n;R.saveBank()},
@@ -86,6 +87,7 @@ const G=R.games.guerre={
     u.band--;u.heal=1;R.tone([[440,0,.1],[520,.12,.1]],'triangle');
   },
   tap(x,y){const s=(this.slots||[]).find(s=>x>=s.x&&x<=s.x+s.w&&y>=s.y&&y<=s.y+s.h);if(s)this.pick(s.u,s.k)},
+  swap(u){u.am[u.w]=u.ammo;u.w=1-u.w;u.ammo=u.am[u.w];u.load=0;u.cool=Math.max(u.cool,.35)}, // un robot prend son autre arme
   reload(u){
     if(ultOn(u)){if(!this.state.P.some(p=>p.k==='ult'))this.state.P.push({x:u.x,y:u.y-85,s:'Tire ton ULTIME !',l:1,k:'ult'});return}
     if(u.load>0||u.ammo>=u.arm[u.w].ammo)return;u.load=u.arm[u.w].load;if(u.human)R.tone([[260,0,.08],[200,.1,.08]])},
@@ -99,7 +101,7 @@ const G=R.games.guerre={
     if(u.ammo<=0)return this.reload(u);
     if(!has(u,'rapide'))u.ammo--;
     if(u.human&&u.ammo===0&&!has(u,'rapide')){u.ults[u.w]=true;u.armed=false;this.state.P.push({x:u.x,y:u.y-85,s:'ULTIME prêt !',l:1.3,k:'ult'});R.tone([[523,0,.1],[784,.1,.1],[1047,.2,.3]],'triangle')}
-    const S=this.state;u.cool=u.human?u.arm[u.w].gap:S.lv.gap*(.7+Math.random()*.6);if(has(u,'rapide'))u.cool*=.4;
+    const S=this.state;u.cool=u.human?u.arm[u.w].gap:S.lv.gap*(u.arm[u.w].bgap||1)*(.7+Math.random()*.6);if(has(u,'rapide'))u.cool*=.4;
     u.fx=Math.cos(a);u.fy=Math.sin(a);
     const W=u.arm[u.w],rad=Math.max(W.rad||0,has(u,'geante')?75:0);
     for(const d of has(u,'triple')?[-.2,0,.2]:[0])for(const f of W.fan||[0])for(const o of W.side||[0]){
@@ -113,7 +115,7 @@ const G=R.games.guerre={
     for(const u of S.U){
       if(u.dead>0){u.dead-=dt;if(u.dead<=0)spawn(u);continue}
       u.cool-=dt;u.inv-=dt;u.powT-=dt;u.sh=Math.max(0,u.sh-dt);u.shc=Math.max(0,u.shc-dt);if(S.ice[u.t]>0)continue;
-      if(u.load>0){u.load-=dt;if(u.load<=0){u.load=0;u.ammo=u.arm[u.w].ammo;if(u.human)R.tone([[500,0,.07],[760,.08,.12]],'triangle')}}else if(u.ammo<=0&&!ultOn(u))this.reload(u);
+      if(u.load>0){u.load-=dt;if(u.load<=0){u.load=0;u.ammo=u.arm[u.w].ammo;if(u.human)R.tone([[500,0,.07],[760,.08,.12]],'triangle')}}else if(u.ammo<=0&&!ultOn(u)){if(!u.human&&u.am[1-u.w]>0)this.swap(u);else this.reload(u)}
       if(u.heal>0&&(u.heal-=dt)<=0){u.heal=0;const v=Math.min(50,100-u.hp);u.hp+=v;S.P.push({x:u.x,y:u.y-85,s:'+'+v+' vie',l:1.1});R.tone([[660,0,.1],[990,.1,.2]],'triangle')}
       const foes=S.U.filter(e=>e.t!==u.t&&e.dead<=0&&(u.human||!has(e,'invisible'))).map(e=>({e,d:Math.hypot(e.x-u.x,e.y-u.y)})).sort((a,b)=>a.d-b.d);
       let mx=0,my=0,sp=165;
@@ -131,7 +133,7 @@ const G=R.games.guerre={
           u.think=.25+Math.random()*.2;u.see=null;u.go=null;
           const f=foes[0];
           const v=foes.find(({e,d})=>d<290&&los(u,e));
-          if(v){u.see=v.e;if(!u.str||Math.random()<.25)u.str=Math.random()<.5?-1:1}
+          if(v){u.see=v.e;const P=k=>u.arm[k].v*u.arm[k].l;if(u.load<=0&&u.am[1-u.w]>0&&(P(u.w)<v.d&&P(1-u.w)>P(u.w)||Math.random()<.04))this.swap(u);if(!u.str||Math.random()<.25)u.str=Math.random()<.5?-1:1}
           else if(S.item&&Math.hypot(S.item.x-u.x,S.item.y-u.y)<260)u.go=path(u,S.item)||null;
           else if(f)u.go=path(u,foes[u.i%Math.min(3,foes.length)].e);
         }
@@ -174,7 +176,7 @@ const G=R.games.guerre={
       // la pièce vole toute seule jusqu'au joueur, de plus en plus vite
       const u=q.u,dx=u.x-q.x,dy=u.y-q.y,far=Math.hypot(dx,dy),go=(250+(q.age-.45)*1400)*dt;
       if(far>go+14){q.x+=dx/far*go;q.y+=dy/far*go}
-      else{q.age=99;this.grab(1);S.P.push({x:u.x,y:u.y-60,s:'+1 pièce',l:.9});R.tone([[990,0,.07],[1320,.06,.14]],'triangle')}
+      else{q.age=99;this.grab(VAL);S.P.push({x:u.x,y:u.y-60,s:`+${VAL} pièces`,l:.9});R.tone([[990,0,.07],[1320,.06,.14]],'triangle')}
     }
     S.coins=S.coins.filter(q=>q.age<12);
     for(const f of S.feed)f.l-=dt;S.feed=S.feed.filter(f=>f.l>0);

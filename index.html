@@ -57,7 +57,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 @media(max-width:640px){.cats{grid-template-columns:1fr}.cats button{min-height:200px}}
 </style>
 <section id="home">
-  <header><div class="logo"><span class="lgp" id="lgl" aria-hidden="true"></span><h1 aria-label="RedBlue"><svg viewBox="0 0 400 200" aria-hidden="true"><path d="M200 6l17 36 32-26 3 41 46-14-22 36 54 3-45 25 50 22-54 5 24 36-45-15-8 40-29-27-23 34-20-35-32 26-3-41-46 14 22-36-54-3 45-25-50-22 54-5-24-36 45 15 8-40 29 27z" fill="#ffd21f" stroke="#1c1330" stroke-width="7" stroke-linejoin="round"/></svg><span>Red</span><span>Blue</span></h1><span class="lgp" id="lgr" aria-hidden="true"></span></div><p>6 jeux, 2 clans. Choisis ton camp !</p><div class="clan" role="group" aria-label="Mon clan"><span>Mon clan</span><button data-clan="0"></button><button data-clan="1"></button></div><div class="hb"><span class="purse"><i class="coin"></i><b id="coins">0</b> pièces</span><button id="blv" aria-label="Voir mon niveau et le Passe de combat">Niveau <b>0</b></button><button class="alt" id="bhist">Historique</button><button class="go" id="bshop">Boutique</button></div></header>
+  <header><div class="logo"><span class="lgp" id="lgl" aria-hidden="true"></span><h1 aria-label="RedBlue"><svg viewBox="0 0 400 200" aria-hidden="true"><path d="M200 6l17 36 32-26 3 41 46-14-22 36 54 3-45 25 50 22-54 5 24 36-45-15-8 40-29-27-23 34-20-35-32 26-3-41-46 14 22-36-54-3 45-25-50-22 54-5-24-36 45 15 8-40 29 27z" fill="#ffd21f" stroke="#1c1330" stroke-width="7" stroke-linejoin="round"/></svg><span>Red</span><span>Blue</span></h1><span class="lgp" id="lgr" aria-hidden="true"></span></div><p>6 jeux, 2 clans. Choisis ton camp !</p><div class="clan" role="group" aria-label="Mon clan"><span>Mon clan</span><button data-clan="0"></button><button data-clan="1"></button></div><div class="hb"><span class="purse"><i class="coin"></i><b id="coins">0</b> pièces</span><button id="blv" aria-label="Voir mon niveau et le Passe de combat">Niveau <b>0</b></button><button class="alt" id="bnom"></button><button id="bcal"></button><button class="alt" id="bclas">Classement</button><button class="alt" id="bhist">Historique</button><button class="go" id="bshop">Boutique</button></div></header>
   <button id="bcup"><span id="bcupi"></span><span><b>La Compétition</b>6 manches, une par jeu, un podium et des milliers de pièces</span><em>Participer</em></button>
   <div class="cats">
     <button id="cquiz"><svg id="scq" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><span><b>Éducatif</b><i>Le grand quiz 5 contre 5 : devinettes, foot, animaux, école.</i><em>Jouer</em></span></button>
@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
     <button id="cfoot"><svg id="scf" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><span><b>Jeu de foot</b><i>Le grand match : 5 contre 5, passes, tirs et tacles.</i><em>Jouer</em></span></button>
     <button id="ckarts"><svg id="sck" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><span><b>Course de karts</b><i>10 pilotes, 3 circuits, des cadeaux et des turbos.</i><em>Jouer</em></span></button>
     <button id="cile"><svg id="sci" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><span><b>Battle Royale</b><i>En 3D, à la première personne, sur une île géante. 5 contre 5 !</i><em>Jouer</em></span></button>
-    <button id="cplateforme"><svg id="scp" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><span><b>Jeu de plateforme</b><i>La course aux étoiles : 3 niveaux et le Boss à la fin.</i><em>Jouer</em></span></button>
+    <button id="cplateforme"><svg id="scp" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><span><b>Jeu de plateforme</b><i>La course aux étoiles : 12 niveaux et 3 Boss à battre.</i><em>Jouer</em></span></button>
   </div>
 </section>
 
@@ -233,7 +233,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 </style>
 <section id="shop" hidden>
   <header><h1>Boutique</h1><div><span class="purse"><i class="coin"></i><b id="purse">0</b></span><button class="alt" id="shome">Accueil</button></div></header>
-  <div class="srow"><div class="sme"><div id="sbig"></div><div class="clan" role="group" aria-label="Mon clan"><span>Mon clan</span><button data-clan="0"></button><button data-clan="1"></button></div><label id="sname">Mon personnage<input id="myname" readonly tabindex="-1" style="pointer-events:none;background:none;color:#fff;border:0" maxlength="12" autocomplete="off"></label></div>
+  <div class="srow"><div class="sme"><div id="sbig"></div><div class="clan" role="group" aria-label="Mon clan"><span>Mon clan</span><button data-clan="0"></button><button data-clan="1"></button></div><label id="sname">Mon prénom<input id="myname" maxlength="12" autocomplete="off" spellcheck="false"></label></div>
   <div class="sit"><div id="stabs"></div><p id="snote" aria-live="polite"></p><div id="sgrid"></div></div></div>
 </section>
 <style>
@@ -254,12 +254,32 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 #blv{background:linear-gradient(120deg,#c42b7d,#7a2fd0);color:#fff;border-radius:14px;min-height:48px;padding:8px 16px;font-weight:900}#blv b{font:400 24px/1 "Lilita One",Impact,sans-serif;margin-left:4px}
 .lvb{width:112px;height:112px;border-radius:50%;background:var(--sun);color:var(--ink);border:7px solid #fff;display:grid;place-content:center;justify-items:center;font:400 50px/1 "Lilita One",Impact,sans-serif;flex:none}#sgrid .lvb{padding:0;border-radius:50%;background:var(--sun);color:var(--ink)}.lvb small{font:900 15px/1 Nunito,system-ui,sans-serif}
 .pz.prem{background:linear-gradient(120deg,#ffcf33,#c98a00 45%,#3a2100)}#sgrid .pvs{flex:1 0 100%;background:none;padding:0;display:flex;gap:10px;flex-wrap:wrap}#sgrid .pz .pvs button{background:#1c1330d9;color:#fff;font-size:18px;min-height:48px;padding:10px 14px}#sgrid .pz .pvs [aria-pressed=true]{background:#fff;color:var(--ink)}
+.pgs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}#sgrid .pgs button{background:#1c1330;color:#fff;border-radius:12px;min-height:46px;padding:8px 14px;font-weight:900;font-size:16px;display:flex;align-items:center;gap:7px;width:auto}#sgrid .pgs [aria-pressed=true]{background:var(--sun);color:var(--ink)}.pgs i{background:#12783f;color:#fff;border-radius:9px;font-style:normal;font-size:14px;padding:2px 7px}
+#sgrid .rb small{display:block;width:100%;flex-basis:100%;font-size:14px;font-weight:700;margin-top:2px}
 #sgrid .gold{background:#ffe9a8}
-.pz.sem{background:linear-gradient(120deg,#39d3ff,#1558e6 50%,#c42b7d)}.pz .tm{background:var(--sun);color:var(--ink);border-radius:14px;padding:12px 18px;font:400 22px/1.15 "Lilita One",Impact,sans-serif;text-align:center}
+.pz.sem{background:linear-gradient(120deg,#39d3ff,#1558e6 50%,#c42b7d)}.pz.cas{background:linear-gradient(120deg,#12783f,#1b6fa8 60%,#7a2fd0)}#sgrid .vide{grid-column:1/-1;margin:0;color:#fff;font-weight:700}#sgrid .pz .tout{flex:1 0 100%;background:#5fe08a;color:var(--ink);font-size:clamp(24px,4vw,32px);min-height:68px;border:4px solid #fff}#lbox .bil{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0 18px}.bil span{background:var(--sun);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:900;font-size:18px;display:flex;align-items:center;gap:6px}
+.tt #lgot div{animation:none;padding-top:26px;flex-basis:128px;background:#fff}.tt #lgot svg{height:84px}.tt #lbox{padding-top:8px}#loot.tt .row{position:sticky;bottom:-26px;background:#43127f;padding:12px 0 22px;margin-bottom:-26px}.bil .coin{border-color:var(--ink)}
+#bcal.y{background:#5fe08a;color:var(--ink);border-radius:14px;min-height:48px;padding:8px 16px;font-weight:900;animation:lueur 1.4s infinite}@keyframes lueur{0%{box-shadow:0 0 0 3px #fff}50%{box-shadow:0 0 0 8px #ffd21f}100%{box-shadow:0 0 0 3px #fff}}@keyframes cado{50%{transform:scale(1.06)}}
+.pz.calb{background:linear-gradient(120deg,#c42b7d,#e0232e 45%,#7a2fd0)}
+.calg{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.calg>i{color:#fff;font:900 15px/1 Nunito,system-ui,sans-serif;text-align:center;padding:4px 0}
+#sgrid .calg button{position:relative;height:104px;padding:24px 4px 6px;border-radius:14px;place-content:center;place-items:center;gap:2px;background:#d8c9f5;overflow:hidden}#sgrid .calg svg{height:62px;max-width:100%}
+.calg em{position:absolute;left:8px;top:6px;font:900 17px/1 Nunito,system-ui,sans-serif}.calg small{font-weight:900;font-size:15px}#sgrid .calg .coin{width:30px;height:30px}
+#sgrid .calg .tard svg{opacity:.55}#sgrid .calg .gros{background:#ffe9a8}#sgrid .calg .gros svg{opacity:1}#sgrid .calg .eu{background:#a9efbd}#sgrid .calg .vieux{background:#ffffff26;color:#fff}#sgrid .calg button:disabled{cursor:default}
+#sgrid .calg .pret{background:#fff}#sgrid .calg .auj{outline:5px solid var(--sun);outline-offset:-2px}#sgrid .calg .pret svg{animation:cado 1.1s infinite}
+#sgrid .calg .enorme{grid-column:1/-1!important;height:auto;min-height:170px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:center;padding:20px 14px;background:linear-gradient(120deg,#ffe680,#ffb52e 50%,#ff7ac0);border:5px solid #fff}#sgrid .calg .enorme svg{height:130px;opacity:1}#sgrid .calg .enorme em{font-size:28px;left:14px;top:12px}#sgrid .calg .enorme span{background:none;color:var(--ink);padding:0;font-size:19px;text-align:center}#sgrid .calg .enorme b{min-height:0;font:400 34px/1.1 "Lilita One",Impact,sans-serif}#sgrid .calg .enorme small{font-size:20px}#sgrid .calg .enorme.eu{background:#a9efbd}
+@media(max-width:600px){.calg{gap:4px}.calg>i{font-size:12px}#sgrid .calg button{height:72px;padding:20px 1px 3px;border-radius:9px}#sgrid .calg svg{height:40px}.calg em{left:5px;top:4px;font-size:14px}.calg small{font-size:12px}#sgrid .calg .coin{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){#bcal.y,#sgrid .calg .pret svg{animation:none}}
+#sgrid .rar{color:var(--ink);border-radius:8px;padding:3px 8px;font-weight:900;font-size:13px}
+.atel{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:20px;color:#fff}.atel .vue{flex:1 1 260px;max-width:380px;background:linear-gradient(#39a8ff,#bfeaff);border-radius:20px;padding:20px 20px 0;text-align:center;align-self:flex-start;overflow:hidden}.atel #chv{display:block;width:100%}.atel .fils{display:block;width:100%!important;height:90px!important}#sgrid .atel .bon svg{height:120px;margin-top:-30px;position:relative}
+@media(min-width:760px){.atel .vue{position:sticky;top:12px}}.atel .regl{flex:2 1 300px}.atel h2{font-size:30px;margin:0 0 6px}.atel h3{font-size:18px;margin:16px 0 8px}.atel p{margin:0;line-height:1.35}#sgrid .atel b{display:inline;min-height:0}
+.atel .mot{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}#sgrid .atel .mot button{padding:10px 4px 8px;border-radius:14px;font-weight:900;font-size:14px;border:4px solid transparent}#sgrid .atel .mot [aria-pressed=true]{border-color:var(--sun);background:#fff}.atel .mot canvas{width:72px}
+.atel .pal{display:flex;flex-wrap:wrap;gap:8px}#sgrid .atel .pal button{width:46px;height:46px;padding:0;border-radius:50%;border:3px solid #fff8}#sgrid .atel .pal [aria-pressed=true]{border-color:#fff;outline:4px solid var(--sun)}#sgrid .atel .has{margin-top:18px;background:var(--sun);font:400 22px/1 "Lilita One",Impact,sans-serif;padding:16px 24px;border-radius:14px}
+#nomd{text-align:center}#nomp svg{height:150px;width:auto}#nomi{width:min(320px,100%);box-sizing:border-box;height:60px;border:4px solid var(--ink);border-radius:14px;padding:0 12px;text-align:center;background:var(--sun);color:var(--ink);font:400 30px/1 "Lilita One",Impact,sans-serif}#nomx{margin:10px 0 14px;line-height:1.35}
+.pz .tm{background:var(--sun);color:var(--ink);border-radius:14px;padding:12px 18px;font:400 22px/1.15 "Lilita One",Impact,sans-serif;text-align:center}
 #sgrid .now{outline:5px solid var(--sun);outline-offset:-1px}
 #sgrid .ps span{background:#7a2fd0}
 .pz{grid-column:1/-1;background:linear-gradient(120deg,#ff5fb0,#7a2fd0 55%,#1558e6);border-radius:20px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}.pz>div{flex:1 1 320px;background:#1c1330d9;border-radius:14px;padding:14px 16px}
-#sgrid .pz p b{display:inline;min-height:0}.pz h2{font-size:30px;margin:0 0 6px}.pz p{margin:6px 0;line-height:1.35}.pbar{display:block;height:16px;border-radius:9px;background:#ffffff33;overflow:hidden;margin:8px 0}.pbar i{display:block;height:100%;background:var(--sun)}
+#sgrid .pz p b{display:inline;min-height:0}.pz .sais{color:var(--sun);font-size:19px}.pz h2{font-size:30px;margin:0 0 6px}.pz p{margin:6px 0;line-height:1.35}.pbar{display:block;height:16px;border-radius:9px;background:#ffffff33;overflow:hidden;margin:8px 0}.pbar i{display:block;height:100%;background:var(--sun)}
 #sgrid .pz button,.pown{background:var(--sun);color:var(--ink);font:400 23px/1.1 "Lilita One",Impact,sans-serif;border-radius:14px;padding:16px 22px;display:flex;align-items:center;gap:8px;justify-content:center;min-height:56px}#sgrid .pown{background:#fff;font-size:19px;color:var(--ink);padding:14px 18px;border-radius:14px}
 #sgrid>button{position:relative}#sgrid>button>em{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font:900 14px/1 Nunito,system-ui,sans-serif;padding:6px 10px;border-radius:16px 0 10px 0}#sgrid>button>small{font-size:14px;line-height:1.25;font-weight:700}#sgrid>button:disabled{cursor:default}
 .coin.big{width:74px;height:74px;margin:15px 0;border-width:6px}
@@ -291,6 +311,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 @media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cupin{grid-template-columns:minmax(0,1fr)}.cupin .go2{order:-1}}
 </style>
 <style>
+#clas{min-height:100%;background:#241348;color:#fff}#clas header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:14px clamp(14px,3vw,36px);background:#170a33}#clas h1{font-size:clamp(30px,5vw,46px)}
+#clab{max-width:820px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 40px}.clr{margin:0;background:#3a2470;border-radius:14px;padding:12px 16px;line-height:1.35}
+.clm{display:flex;align-items:center;gap:16px;background:var(--sun);color:var(--ink);border-radius:18px;padding:12px 18px}.clm>b{font:400 clamp(38px,8vw,58px)/1 "Lilita One",Impact,sans-serif}.clm p{margin:3px 0;font-weight:700;line-height:1.3}
+.clp{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.clp li{display:grid;justify-items:center;text-align:center;gap:3px;min-width:0}.clp svg{width:clamp(64px,17vw,104px);height:auto;overflow:visible}.clp b{font-size:17px;overflow-wrap:anywhere}.clp span,.cll span{font-weight:900;display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.clp em{font:400 30px/1 "Lilita One",Impact,sans-serif;color:var(--ink);background:#d8dbe6;width:100%;border-radius:14px 14px 0 0;padding:16px 0 12px}.clp .p0 em{background:var(--sun);padding:34px 0 26px}.clp .p2 em{background:#e0a067;padding:10px 0 8px}.clp .moi b{background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px}
+.cll{list-style:none;margin:0;padding:0;background:#fff;color:var(--ink);border-radius:0 0 18px 18px;overflow:hidden}.cll li{display:grid;grid-template-columns:44px 44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 16px}.cll li+li{border-top:2px solid #e4dfec}.cll svg{width:40px;height:auto;display:block}.cll em{font:400 20px/1 "Lilita One",Impact,sans-serif}.cll .moi{background:var(--sun)}
 #histo{min-height:100%;background:#241348;color:#fff}
 #histo header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:14px clamp(14px,3vw,36px);background:#170a33}
 #histo h1{font-size:clamp(30px,5vw,46px)}#hisb{max-width:980px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 40px}
@@ -305,9 +331,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .hse{text-align:center;margin-top:18px}.hs0{background:#3a2470;border-radius:18px;padding:34px 20px;text-align:center;font-size:18px;font-weight:800}
 @media(max-width:640px){#bcupi{flex:none}#bcupi svg{width:44px;display:block}.hb .alt,.hb .go{padding-inline:12px;font-size:16px}.hb .purse{padding-inline:10px}.hsl li{grid-template-columns:auto auto 1fr;padding:13px 12px}.hsl li>div{grid-column:1/-1;grid-row:2}.hsg,.hsr{justify-self:start}}
 </style>
+<section id="clas" hidden><header><h1>Classement</h1><button class="alt" id="clah">Accueil</button></header><div id="clab"></div></section>
 <section id="histo" hidden><header><h1>Historique</h1><button class="alt" id="hish">Accueil</button></header><div id="hisb"></div></section>
 <section id="cup" hidden><header><h1>La Compétition</h1><div id="cupt"></div><button class="alt" id="cuph">Accueil</button></header><div id="cupb"></div></section>
 <dialog id="packd" aria-labelledby="pt"><h2 id="pt">Méga pack</h2><p id="pmsg" aria-live="polite"></p><button id="pbox" aria-label="Ouvrir le pack"></button><div id="pcards"></div><div class="row"><button class="alt" id="pall">Tout retourner</button><button class="go" id="pwear">Mettre</button><button class="alt" id="pok">Super !</button></div></dialog>
+<dialog id="nomd" aria-labelledby="nomt"><h2 id="nomt">Ton prénom</h2><div id="nomp"></div><form method="dialog" id="nomf"><input id="nomi" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-labelledby="nomt" aria-describedby="nomx"><p id="nomx">12 lettres au maximum. Seulement ton prénom, jamais ton nom de famille.</p><div class="row"><button class="go" type="submit">C'est moi !</button></div></form></dialog>
 <dialog id="loot" aria-labelledby="lt"><h2 id="lt"></h2><div id="lbox"></div><div id="lgot"></div><div class="row"><button class="go" id="lwear">Mettre</button><button class="alt" id="lok">Super !</button></div></dialog>
 <style>
 #how{border:0;border-radius:24px;padding:22px clamp(16px,4vw,32px) 26px;width:min(600px,calc(100% - 24px));max-height:calc(100% - 24px);color:var(--ink);background:#fff;overflow:auto}
@@ -597,7 +625,7 @@ function step(dt){
 }
 
 function draw(){
-  $('home').hidden=view!=='home';$('blv').lastElementChild.textContent=RVB.level?.()??0;if(view==='home'){$('lgl').innerHTML=sprite(0,0,1);$('lgr').innerHTML=sprite(1,0,1)}$('shop').hidden=view!=='shop';$('cup').hidden=view!=='cup';$('histo').hidden=view!=='histo';$('arcade').hidden=!RVB.games[view];$('menu').hidden=view!=='quiz'||!!S;$('game').hidden=!S;if(!S)return;
+  $('home').hidden=view!=='home';$('bnom').textContent='Mon prénom : '+nm(me(),0);$('blv').lastElementChild.textContent=RVB.level?.()??0;{const n=RVB.cadeaux?.()||0;$('bcal').textContent=n>1?`${n} cadeaux à ouvrir !`:n?'Cadeau du jour !':'Calendrier';$('bcal').className=n?'y':'alt'}if(view==='home'){$('lgl').innerHTML=sprite(0,0,1);$('lgr').innerHTML=sprite(1,0,1)}$('shop').hidden=view!=='shop';$('cup').hidden=view!=='cup';$('histo').hidden=view!=='histo';$('clas').hidden=view!=='clas';$('arcade').hidden=!RVB.games[view];$('menu').hidden=view!=='quiz'||!!S;$('game').hidden=!S;if(!S)return;
   const q=Q[S.qi],won=S.phase==='win',rev=S.phase==='reveal'||won;
   $('card').className='card'+(S.team===null?'':' t'+S.team);
   $('q').textContent=q[1];
@@ -649,10 +677,10 @@ let last=performance.now();
 setInterval(()=>{const n=performance.now();step(Math.min(.5,(n-last)/1000));last=n},100);
 
 const full=$('full').onclick;
-function go(v,saved,preset){if(RVB.cup)RVB.cup.live=false;if(RVB.games[view])RVB.closeArcade();S=null;hush();view=v;fill();clans();draw();if(v==='shop')RVB.showShop();if(v==='cup')RVB.cup.show();if(v==='histo')RVB.showHist();scrollTo(0,0);if(RVB.games[v])RVB.openArcade(v,saved,preset)}
+function go(v,saved,preset){if(RVB.cup)RVB.cup.live=false;if(RVB.games[view])RVB.closeArcade();S=null;hush();view=v;fill();clans();draw();if(v==='shop')RVB.showShop();if(v==='cup')RVB.cup.show();if(v==='histo')RVB.showHist();if(v==='clas')RVB.showClas();scrollTo(0,0);if(RVB.games[v])RVB.openArcade(v,saved,preset)}
 const clans=()=>{for(const b of document.querySelectorAll('[data-clan]')){b.textContent=TEAM[b.dataset.clan];b.setAttribute('aria-pressed',+b.dataset.clan===me())}};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-clan]');if(b){RVB.setClan(+b.dataset.clan);tone([[520,0,.08],[780,.07,.14]],'triangle');if(view==='shop')RVB.showShop()}});
-window.RVB={VARI,sprite,tenue,TENUES,setName(n){names[me()][0]=n;fill();save()},me,
+window.RVB={ART,VARI,sprite,tenue,TENUES,setName(n){names[me()][0]=n;fill();save()},me,
   setClan(c){if(c===me())return;bank.clan=c;[names[0][0],names[1][0]]=[names[1][0],names[0][0]];saveBank();fill();save();clans()},tone,nm,TEAM,esc,full,how,bank,saveBank,award,games:{},sound:()=>sound,toggleSound(){sound=!sound;save()},home:()=>go('home'),go,startQuiz(o){start();Object.assign(S,o);deck=[];next()},
   boot(){
     const hot=window.claude?.hot;
@@ -666,6 +694,10 @@ window.RVB={VARI,sprite,tenue,TENUES,setName(n){names[me()][0]=n;fill();save()},
 for(const v of['quiz','guerre','foot','karts','ile','plateforme'])$('c'+v).onclick=()=>go(v);
 $('bshop').onclick=()=>go('shop');
 $('blv').onclick=()=>RVB.openPass();
+// seul le prénom du joueur se change : les 9 robots gardent leur nom
+$('bnom').onclick=()=>{$('nomp').innerHTML=sprite(me(),0,1);$('nomi').value=nm(me(),0);$('nomd').showModal();$('nomi').select()};
+$('nomf').onsubmit=()=>{RVB.setName($('nomi').value.replace(/\s+/g,' ').trim());$('bnom').textContent='Mon prénom : '+nm(me(),0)};
+$('bcal').onclick=()=>RVB.openCal();
 $('qhome').onclick=()=>go('home');
 // dessins des trois catégories
 const put=(t,i,x,y,w,f)=>`<g transform="translate(${x} ${y})${f?` translate(${w} 0) scale(-1 1)`:''}">${sprite(t,i,1).replace('<svg ',`<svg width="${w}" height="${w*1.3}" `)}</g>`;
@@ -681,6 +713,7 @@ $('scp').innerHTML=`<rect width="300" height="380" fill="#58bdf5"/><circle cx="2
 }
 </script>
 <script src="historique.js"></script>
+<script src="saisons.js"></script>
 <script src="boutique.js"></script>
 <script src="arcade.js"></script>
 <script src="guerre.js"></script>
