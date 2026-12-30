@@ -28,12 +28,25 @@ const E=R.ESPRITS={
   fantomino:{n:'Fantomino',p:'duo',d:['vitesse','garde'],g:3,y:28,o:1,s:[['M30 2Q52 4 52 28V56L44 50L37 58L30 50L23 58L16 50L8 56V28Q8 4 30 2Z','#e9e2ff'],['M16 3L22 -6L30 0L38 -6L44 3L42 9H18Z','#7a5cff']]},
   draco:{n:'Petit Dragon',p:'duo',d:['vitesse','force'],g:3,y:32,o:1,s:[['M14 34Q-6 14 -3 32L0 38L-1 46L8 44L14 48Z','#ff8a1f'],['M46 34Q66 14 63 32L60 38L61 46L52 44L46 48Z','#ff8a1f'],['M17 14L12 -4L26 8ZM43 14L48 -4L34 8Z','#ffe9a8'],['M30 8Q50 10 49 32Q48 57 30 57Q12 57 11 32Q10 10 30 8Z','#e0457a'],['M30 42Q40 42 40 49Q36 57 30 57Q24 57 20 49Q20 42 30 42Z','#ffc9a0']]},
   cristal:{n:'Roi Cristal',p:'duo',d:['garde','chance'],g:3,y:36,o:1,s:[['M12 40L2 28L8 22L16 30Z','#7fe6e0'],['M48 40L58 28L52 22L44 30Z','#7fe6e0'],['M30 8L48 22L46 46L30 59L14 46L12 22Z','#48d0d8'],['M30 8L39 22L30 28L21 22Z','#c9fbff'],['M16 10L14 -4L23 2L30 -8L37 2L46 -4L44 10Z','#ffd21f']]},
-  // le plus rare : il a les 4 pouvoirs à la fois
-  redblue:{n:'RedBlue',p:'tout',tout:{vitesse:.08,force:.15,garde:.15,chance:20},g:3,y:36,s:[['M14 30Q-2 16 -2 34Q2 46 14 42Z','#ffd21f'],['M46 30Q62 16 62 34Q58 46 46 42Z','#ffd21f'],['M30 14A22 22 0 0 0 30 58Z','#e0232e'],['M30 14A22 22 0 0 1 30 58Z','#1558e6'],['M30 -7L34 2L43 3L36 9.500L38 19L30 14L22 19L24 9.500L17 3L26 2Z','#ffd21f']]}
+  // les savants : ils donnent plus d'XP pour le Passe
+  hibou:{n:'Hibou',p:'xp',v:.2,g:1,y:29,o:1,s:[['M10 14L8 -2L22 7H38L52 -2L50 14Q56 40 44 52Q30 62 16 52Q4 40 10 14Z','#a8703f'],['M23 17A12 12 0 1 1 22.900 17Z','#fff3d9'],['M37 17A12 12 0 1 1 36.900 17Z','#fff3d9'],['M22 44Q30 40 38 44Q38 54 30 57Q22 54 22 44Z','#e8bd86']]},
+  bubulle:{n:'Bubulle le poisson',p:'duo',d:['vitesse','xp'],g:1,y:31,o:1,s:[['M10 30L-3 14Q0 30 -3 48Z','#ffb52e'],['M22 14Q28 -4 42 4L42 14Z','#ffb52e'],['M33 10Q58 12 58 32Q58 53 33 54Q10 52 7 31Q10 12 33 10Z','#2fc7c0'],['M48 14Q58 20 58 32Q58 44 48 50Q53 32 48 14Z','#b6fff2']]},
+  citron:{n:'Citronnelle',p:'duo',d:['force','xp'],g:1,y:34,o:1,s:[['M32 10Q36 -6 52 -3Q50 10 34 12Z','#54b948'],['M30 8Q36 8 40 13Q56 20 55 36Q52 50 38 53L30 60L22 53Q8 50 5 36Q4 20 20 13Q24 8 30 8Z','#ffe23f'],['M12 28Q16 19 24 17Q17 24 16 32Q12 34 12 28Z','#fff8b0']]},
+  coquille:{n:'Coquille',p:'duo',d:['garde','xp'],g:1,y:20,o:1,s:[['M10 34Q8 8 30 6Q52 8 50 34Z','#ffe14a'],['M26 7Q24 -4 30 -6Q29 -1 34 -3Q36 2 33 7Z','#ffb52e'],['M7 36L15 43L22 36L30 43L38 36L45 43L53 36Q55 60 30 60Q5 60 7 36Z','#fbfbff'],['M18 51A3 3 0 1 1 17.900 51Z','#8fd8ff'],['M41 49A3.500 3.500 0 1 1 40.900 49Z','#ff9ad0']]},
+  grimoire:{n:'Grimoire',p:'xp',v:.35,g:2,y:32,o:1,s:[['M8 6H48Q54 6 54 12V56H12Q6 56 6 50V8Z','#7a3fd0'],['M12 48H54V56H12Q8 55 8 52Q8 48 12 48Z','#fff3d9'],['M36 0H45V20L40.500 15L36 20Z','#ff4b6b'],['M16 11L18 15L22 15.500L19 18.500L20 23L16 20.500L12 23L13 18.500L10 15.500L14 15Z','#ffd21f']]},
+  fusee:{n:'Petite Fusée',p:'duo',d:['vitesse','xp'],g:2,y:29,o:1,s:[['M22 48Q20 58 30 64Q40 58 38 48Z','#ff8a1f'],['M15 34L2 48L6 54L18 48Z','#ff4b4b'],['M45 34L58 48L54 54L42 48Z','#ff4b4b'],['M30 -6Q48 10 47 32Q46 44 42 51H18Q14 44 13 32Q12 10 30 -6Z','#f2f4ff'],['M30 -6Q39 2 43 13H17Q21 2 30 -6Z','#ff4b4b']]},
+  cupcake:{n:'Cupcake',p:'duo',d:['chance','xp'],g:2,y:30,o:1,s:[['M10 38H50L44 60H16Z','#8a5cff'],['M21 40L23 59M30 40V59M39 40L37 59','none'],['M6 34Q2 22 16 18Q18 5 30 5Q42 5 44 18Q58 22 54 34Q50 43 42 38Q36 45 30 39Q24 45 18 38Q10 43 6 34Z','#ffb0dc'],['M30 -5A6 6 0 1 1 29.900 -5Z','#ff3b4a']]},
+  bipbip:{n:'Bip-Bip le robot',p:'duo',d:['garde','xp'],g:2,y:30,o:1,s:[['M28 -1H32V12H28Z','#9fb0d6'],['M30 -7A5 5 0 1 1 29.900 -7Z','#ff3b4a'],['M2 26H10V42H2ZM50 26H58V42H50Z','#7284ad'],['M14 11H46Q52 11 52 18V46Q52 54 45 54H15Q8 54 8 46V18Q8 11 14 11Z','#b9c7e6'],['M17 19H43Q46 19 46 23V38Q46 43 42 43H18Q14 43 14 38V23Q14 19 17 19Z','#9ff5e4']]},
+  kraken:{n:'Petit Kraken',p:'duo',d:['force','xp'],g:3,y:28,o:1,s:[['M12 40Q-4 42 0 54Q6 60 9 52Q12 54 18 48ZM48 40Q64 42 60 54Q54 60 51 52Q48 54 42 48Z','#5b2fb0'],['M17 44Q12 62 20 63Q27 62 25 48ZM43 44Q48 62 40 63Q33 62 35 48Z','#5b2fb0'],['M30 -2Q56 0 54 28Q52 50 30 50Q8 50 6 28Q4 0 30 -2Z','#8a4fe0'],['M20 7A4 4 0 1 1 19.900 7Z','#c3a0ff'],['M33 3A3 3 0 1 1 32.900 3Z','#c3a0ff']]},
+  licornou:{n:'Licornou',p:'duo',d:['chance','xp'],g:3,y:34,o:1,s:[['M10 20L8 4L22 12ZM50 20L52 4L38 12Z','#ffd0ea'],['M30 -8L36 13H24Z','#ffd21f'],['M30 10Q52 12 51 35Q50 58 30 58Q10 58 9 35Q8 12 30 10Z','#ffffff'],['M30 10Q18 6 8 18Q-2 28 4 46Q8 40 10 42Q9 28 18 22Q26 20 30 10Z','#ff7ac0'],['M30 10Q40 7 49 17Q42 23 34 20Q30 16 30 10Z','#8f7aff']]},
+  baleino:{n:'Baleino',p:'duo',d:['garde','xp'],g:3,y:34,o:1,s:[['M30 10Q28 2 20 1Q16 -6 24 -7Q29 -6 30 -1Q31 -6 36 -7Q44 -6 40 1Q32 2 30 10Z','#8fe0ff'],['M48 40Q56 34 54 24Q48 22 50 14Q58 14 59 20Q64 14 64 24Q63 44 50 52Z','#2f7fd0'],['M30 11Q54 13 53 37Q50 58 28 58Q6 57 5 36Q6 13 30 11Z','#4aa3f0'],['M7 45Q28 53 51 45Q46 58 28 58Q12 58 7 45Z','#e4f5ff']]},
+  // le plus rare : il a tous les pouvoirs à la fois
+  planete:{n:'Terre',p:'tout',u:1,tout:{vitesse:.06,force:.12,garde:.2,chance:15,xp:.5},g:3,y:33,o:1,s:[['M30 7A25 25 0 1 1 29.900 7Z','#2f8fff'],['M10 18Q18 8 30 9Q34 14 28 18Q26 24 18 23Q12 28 8 25Q7 21 10 18Z','#4fd070'],['M40 12Q52 19 54 31Q48 33 45 26Q38 22 40 12Z','#4fd070'],['M9 42Q18 40 20 47Q24 53 21 55Q12 51 9 42Z','#4fd070'],['M38 47Q46 42 51 44Q46 54 37 56Q33 52 38 47Z','#4fd070'],['M54 -2A8 8 0 1 1 53.900 -2Z','#fff3c4']]},
+  redblue:{n:'RedBlue',p:'tout',u:1,tout:{vitesse:.08,force:.15,garde:.15,chance:20,xp:.35},g:3,y:36,s:[['M14 30Q-2 16 -2 34Q2 46 14 42Z','#ffd21f'],['M46 30Q62 16 62 34Q58 46 46 42Z','#ffd21f'],['M30 14A22 22 0 0 0 30 58Z','#e0232e'],['M30 14A22 22 0 0 1 30 58Z','#1558e6'],['M30 -7L34 2L43 3L36 9.500L38 19L30 14L22 19L24 9.500L17 3L26 2Z','#ffd21f']]}
 };
-const DUO=[null,{vitesse:.03,force:.06,garde:.06,chance:3},{vitesse:.05,force:.1,garde:.1,chance:6},{vitesse:.08,force:.13,garde:.13,chance:13}];
+const DUO=[null,{vitesse:.03,force:.06,garde:.06,chance:3,xp:.1},{vitesse:.05,force:.1,garde:.1,chance:6,xp:.2},{vitesse:.08,force:.13,garde:.13,chance:13,xp:.3}];
 for(const e of Object.values(E))if(e.d)e.tout=Object.fromEntries(e.d.map(k=>[k,DUO[e.g][k]]));
-const T={vitesse:['Vitesse','#8fe0ff'],force:['Force','#ffb07a'],garde:['Protection','#a9efbd'],chance:['Chance','#ffe066'],tout:['Les 4 pouvoirs','#ffd21f'],duo:['','#ffc9ec']};
+const T={vitesse:['Vitesse','#8fe0ff'],force:['Force','#ffb07a'],garde:['Protection','#a9efbd'],chance:['Chance','#ffe066'],xp:['Expérience','#c9b0ff'],tout:['Tous les pouvoirs','#ffd21f'],duo:['','#ffc9ec']};
 const visage=e=>{const y=e.y,noir=e===E.magma,c=noir?'#ffd21f':O;return`<g fill="${c}"><ellipse cx="23" cy="${y}" rx="3.400" ry="4.600"/><ellipse cx="37" cy="${y}" rx="3.400" ry="4.600"/></g><g fill="#fff"><circle cx="24.200" cy="${y-1.7}" r="1.300"/><circle cx="38.200" cy="${y-1.7}" r="1.300"/></g><path d="M26 ${y+6}Q30 ${y+10} 34 ${y+6}" fill="none" stroke="${c}" stroke-width="2.200" stroke-linecap="round"/><g fill="#ff6f9c" opacity=".55"><circle cx="17.500" cy="${y+5}" r="2.600"/><circle cx="42.500" cy="${y+5}" r="2.600"/></g>`};
 R.espSvg=id=>{const e=E[id];return`<svg viewBox="-4 -8 68 72" aria-hidden="true"><g stroke="${O}" stroke-width="2.200" stroke-linejoin="round">${e.s.map(([d,c],k)=>`<path d="${d}" fill="${c}"${k&&!(e.o||'caillou bulbe pepite trefle comete redblue'.includes(id))?' stroke="none"':''}/>`).join('')}</g>${visage(e)}</svg>`};
 R.esprit=()=>{const id=R.bank.looks.jeu?.esprit;return E[id]?id:null}; // celui qui me suit
@@ -49,9 +62,9 @@ R.espVictoire=()=>{ // une partie gagnée ; renvoie la phrase à afficher
   const id=R.esprit();if(!id||R.espNiv(id)>=MAXE)return'';const a=R.espNiv(id);R.bank.espv[id]=vict(id)+1;R.saveBank();const b=R.espNiv(id),r=R.espReste(id);
   return`<p class="cupline">Ton esprit <b>${E[id].n}</b> ${b>a?`passe au <b>niveau ${b}</b> !${b===MAXE?' C\'est le maximum !':' Il est plus fort.'}`:`a gagné ! Encore ${r} victoire${r>1?'s':''} pour le niveau ${b+1}.`}</p>`};
 const pc=v=>(Math.round(v*1000)/10).toString().replace('.',',')+' %';
-const AIDE={vitesse:id=>`Tu vas plus vite : +${pc(val(id,'vitesse'))}`,force:id=>`Tes coups et tes tirs sont plus forts : +${pc(val(id,'force'))}. Tu sautes aussi plus haut`,garde:id=>`Tu perds moins de vie : -${pc(val(id,'garde'))}. Et ${E[id].g>2?'2 vies':'1 vie'} de plus à la plateforme`,chance:id=>`+${val(id,'chance')} pièces à chaque partie finie`,tout:id=>`Vitesse +${pc(val(id,'vitesse'))}, coups +${pc(val(id,'force'))}, dégâts reçus -${pc(val(id,'garde'))}, 2 vies de plus à la plateforme et +${val(id,'chance')} pièces par partie`};
-// rareté : 1 rare, 2 épique, 3 légendaire, 4 ultime (RedBlue)
-R.espRang=id=>id==='redblue'?4:E[id].g;
+const AIDE={vitesse:id=>`Tu vas plus vite : +${pc(val(id,'vitesse'))}`,force:id=>`Tes coups et tes tirs sont plus forts : +${pc(val(id,'force'))}. Tu sautes aussi plus haut`,garde:id=>`Tu perds moins de vie : -${pc(val(id,'garde'))}. Et ${E[id].g>2?'2 vies':'1 vie'} de plus à la plateforme`,chance:id=>`+${val(id,'chance')} pièces à chaque partie finie`,xp:id=>`+${pc(val(id,'xp'))} d'XP pour le Passe`,tout:id=>`Vitesse +${pc(val(id,'vitesse'))}, coups +${pc(val(id,'force'))}, dégâts reçus -${pc(val(id,'garde'))}, 2 vies de plus à la plateforme, +${val(id,'chance')} pièces par partie et +${pc(val(id,'xp'))} d'XP`};
+// rareté : 1 rare, 2 épique, 3 légendaire, 4 ultime (RedBlue et Terre)
+R.espRang=id=>E[id].u?4:E[id].g;
 R.ESPR=[null,['Rare','#7db4ff'],['Épique','#c78bff'],['Légendaire','#ffb52e'],['Ultime','linear-gradient(90deg,#ff8a90,#ffd21f 50%,#7db4ff)']];
 R.espTxt=id=>{const e=E[id],n=e.d?e.d.map(k=>T[k][0]).join(' + '):T[e.p][0],c=e.d?`linear-gradient(90deg,${T[e.d[0]][1]} 40%,${T[e.d[1]][1]} 60%)`:T[e.p][1],[rn,rc]=R.ESPR[R.espRang(id)];return`<small class="rar" style="background:${rc}">${rn}</small><small class="rar" style="background:${c}">${n}</small><small>${e.d?e.d.map(k=>AIDE[k](id)).join('. '):AIDE[e.p](id)}. Au quiz : ${e.g} indice${e.g>1?'s':''}.</small>`};
 const im={};R.espImg=id=>im[id]??=Object.assign(new Image(),{src:'data:image/svg+xml,'+encodeURIComponent(R.espSvg(id).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="272" height="288" '))});
@@ -60,12 +73,12 @@ R.espDraw=(c,x,y,h)=>{const id=R.esprit();if(!id)return;const m=R.espImg(id);if(
   y+=Math.sin(s*3)*h*.12;c.save();c.translate(x,y);
   c.fillStyle=T[E[id].p][1];for(let k=0;k<3;k++){const q=(s*.8+k/3)%1;c.globalAlpha=(1-q)*.8;c.beginPath();c.arc(Math.sin(k*2.1+s*2)*h*.3,h*(.35+q*.5),h*.07*(1-q*.6),0,7);c.fill()}
   c.globalAlpha=1;c.rotate(Math.sin(s*2.1)*.1);c.drawImage(m,-h*.472,-h/2,h*.944,h);c.restore()};
-// Trouver un esprit : TAUX[prix du coffre] = [grade 1, grade 2, grade 3, RedBlue] en %. Jamais en double. Le Méga pack (200) en a toujours un.
-const TAUX=R.TAUX={50:[5,0,0,0],100:[6,4,0,0],200:[45,33,18,4]};
+// Trouver un esprit : TAUX[prix du coffre] = [grade 1, grade 2, grade 3, ultime] en %. Jamais en double. Le Méga pack (200) en a toujours un.
+const TAUX=R.TAUX={50:[5,0,0,0],100:[6,4,0,0],200:[45,32,17,6]};
 R.chanceEsp=p=>TAUX[p].reduce((a,b)=>a+b,0);
 R.tireEsprit=(p,a)=>{ // a(id) = déjà trouvé ? Renvoie un identifiant, ou null
   let x=Math.random()*100,g=TAUX[p].findIndex(v=>(x-=v)<0);if(g<0)return null;
-  const L=q=>Object.keys(E).filter(id=>(q===3?id==='redblue':id!=='redblue'&&E[id].g===q+1)&&!a(id));
+  const L=q=>Object.keys(E).filter(id=>R.espRang(id)===q+1&&!a(id));
   for(const q of[g,...[2,1,0,3].filter(q=>q!==g&&TAUX[p][q])]){const l=L(q);if(l.length)return l[Math.random()*l.length|0]} // rang complet : un esprit d'un autre rang, et RedBlue quand il ne manque que lui
   return null};
 }
