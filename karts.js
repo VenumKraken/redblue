@@ -57,7 +57,7 @@ function kart(c,x,y,s,u,back,S){
   if(back&&u.boost>0){for(const k of[-6,6]){c.fillStyle='#ff8a1f';c.beginPath();c.ellipse(k,-6,3.6,4.5+Math.random()*4,0,0,7);c.fill();c.fillStyle='#ffd21f';c.beginPath();c.ellipse(k,-6,1.8,3,0,0,7);c.fill()}}
   c.translate(0,j);
   c.fillStyle=col[1];c.beginPath();c.roundRect(-12,-11,24,8.5,3);c.fill();
-  const m=back?backImg(u.t,u.i):R.img(u.t,u.i);if(m&&(m.complete??true))c.drawImage(m,-15.6,-45,31.2,41.6);
+  const m=back?backImg(u.t,u.i):R.img(u.t,u.i);if(m&&(m.complete??true))c.drawImage(m,-15.6,-45,31.2,41.6);if(back&&u.h>=0&&u.t===R.me())R.espDraw(c,-23,-42,17);
   c.fillStyle=col[0];c.beginPath();c.roundRect(-11,-14,22,9,[4,4,2,2]);c.fill();if(sk)for(const q of sk.p){c.fillStyle=q[1];c.fill(q[2]||=new Path2D(q[0]))}c.fillStyle='#fff';c.beginPath();c.arc(0,-9.5,3.7,0,7);c.fill();c.fillStyle='#1c1330';c.font='6px "Lilita One",Impact,sans-serif';c.textAlign='center';c.fillText(u.i+1,0,-7.4);
   c.fillStyle=back?'#ff5a5a':'#fff6b0';for(const k of[-8.5,8.5]){c.beginPath();c.arc(k,-10.5,1.6,0,7);c.fill()}
   c.fillStyle='#c3ccdd';c.fillRect(-13,-5,26,2.4);
@@ -109,7 +109,7 @@ const G=R.games.karts={
   prog(u){return u.lap*this.state.T.N+u.idx},
   rank(){const S=this.state;[...S.U].sort((a,b)=>(a.done||1e9)-(b.done||1e9)||this.prog(b)-this.prog(a)).forEach((u,i)=>u.pos=i+1)},
   say(u,s){if(u.h>=0)this.state.P.push({h:u.h,s,l:1.3})},
-  hit(u){if(u.bulle>0||u.safe>0||u.done)return false;u.spin=1.1;u.safe=2.4;u.boost=0;u.dt=0;if(u.h>=0)R.tone([[300,0,.12],[220,.1,.12],[150,.2,.2]],'sawtooth');return true},
+  hit(u){if(u.bulle>0||u.safe>0||u.done)return false;u.spin=1.1*(u.h>=0&&u.t===R.me()?1-2*R.esp('garde'):1);u.safe=2.4;u.boost=0;u.dt=0;if(u.h>=0)R.tone([[300,0,.12],[220,.1,.12],[150,.2,.2]],'sawtooth');return true},
   use(u){
     const S=this.state,k=u.item;if(!k||u.spin>0||u.gel>0)return;u.item=null;const ca=Math.cos(u.a),sa=Math.sin(u.a);
     if(k==='turbo'){u.boost=1.7;if(u.h>=0)R.tone([[300,0,.1],[500,.08,.1],[800,.16,.25]],'sawtooth')}
@@ -130,13 +130,13 @@ const G=R.games.karts={
     for(const u of S.U){
       for(const k of['boost','spin','gel','bulle','safe'])u[k]=Math.max(0,u[k]-dt);
       let x=0,brake=false,drift=false;const human=u.h>=0&&!u.done;
-      let max=u.h>=0?252:S.base*u.sk*(1+clamp((lead-this.prog(u))*.0006,-.07,.09));
+      let max=u.h>=0?252*(u.t===R.me()?1+R.esp('vitesse')*.6:1):S.base*u.sk*(1+clamp((lead-this.prog(u))*.0006,-.07,.09));
       if(human){
         const n=input(u.h);x=clamp(n.x,-1,1);brake=n.y>.5;if(brake&&Math.abs(x)>.25&&u.v>120){drift=true;brake=false}
         if(n.r&&!u.was.r)this.use(u);
         // boost : la jauge se remplit toute seule, un appui la vide d'un coup
         if(u.boost<=0&&u.jet<1){u.jet=Math.min(1,u.jet+dt/FILL);if(u.jet===1)R.tone([[880,0,.06],[1175,.07,.12]],'triangle')}
-        if(n.a&&!u.was.a){if(u.jet>=1&&u.spin<=0&&u.gel<=0){u.jet=0;u.boost=1.4;R.tone([[200,0,.12],[400,.08,.12],[800,.16,.3]],'sawtooth')}else R.tone([[160,0,.07]])}
+        if(n.a&&!u.was.a){if(u.jet>=1&&u.spin<=0&&u.gel<=0){u.jet=0;u.boost=1.4*(u.t===R.me()?1+2*R.esp('force'):1);R.tone([[200,0,.12],[400,.08,.12],[800,.16,.3]],'sawtooth')}else R.tone([[160,0,.07]])}
         u.was={a:n.a,r:n.r};
       }else{
         const j=(u.idx+9)%N,[tx,ty]=T.at(j,u.lane),d=wrap(Math.atan2(ty-u.y,tx-u.x)-u.a);x=clamp(d*3,-1,1);

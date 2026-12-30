@@ -13,6 +13,7 @@ R.char=(c,t,i,x,y,h,walk,face=1)=>{
   const s=Math.sin(walk)*h*.12;
   c.fillStyle=t?'#082a7a':'#7d0d17';
   for(const k of[-1,1]){c.beginPath();c.roundRect(x+k*h*.11-h*.07+s*k*.6,y-h*.24-Math.max(0,s*k)*.5,h*.15,h*.24,h*.05);c.fill()}
+  if(i===0&&t===R.me())R.espDraw(c,x-h*.62,y-h*.98,h*.5); // mon esprit me suit
   const m=img(t,i);if(!m.complete)return;
   c.save();c.translate(x,y-h*.16-Math.abs(s)*.25);c.scale(face,1);c.drawImage(m,-h*.396,-h*1.0585,h*.792,h*1.0585);c.restore();
 };

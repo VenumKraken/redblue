@@ -43,7 +43,7 @@ const G=R.games.foot={
     const gx=goalX(u.t),k=this.state.U[(1-u.t)*5+4];
     if(this.human(u)&&u.fx*dir(u.t)<-.3)return this.kick(u,Math.atan2(u.fy,u.fx),560);
     const y=CY+(Math.abs(ny)>.3?Math.sign(ny)*44:k.y>CY?-42:42);
-    this.kick(u,Math.atan2(y-u.y,gx-u.x)+(Math.random()-.5)*err,560);
+    this.kick(u,Math.atan2(y-u.y,gx-u.x)+(Math.random()-.5)*err,this.human(u)&&u.t===R.me()?560*(1+R.esp('force')):560);
   },
   pass(u,want){
     const S=this.state,m=S.U.filter(m=>m.t===u.t&&m!==u&&!m.gk).map(m=>{const dx=m.x-u.x,dy=m.y-u.y,d=len(dx,dy)||1,near=Math.min(...S.U.filter(e=>e.t!==u.t).map(e=>len(e.x-m.x,e.y-m.y)));
@@ -77,13 +77,13 @@ const G=R.games.foot={
     const field=t=>S.U.filter(u=>u.t===t&&!u.gk),dist=u=>len(u.x-b.x,u.y-b.y);
     const chase=[0,1].map(t=>field(t).filter(u=>!this.human(u)).sort((p,q)=>dist(p)-dist(q))[0]);
     for(const u of S.U){
-      u.cool-=dt;u.slow-=dt;u.safe-=dt;u.think-=dt;
+      u.cool-=dt;u.slow-=dt*(this.human(u)&&u.t===R.me()?1+R.esp('garde')*4:1);u.safe-=dt;u.think-=dt;
       const mine=b.own===u,hum=this.human(u),bot=u.t===R.me()&&!S.two?LV.normal:S.lv;let mx=0,my=0,sp=bot.sp;
       const to=(x,y,stop=6)=>{const dx=x-u.x,dy=y-u.y,d=len(dx,dy);if(d>stop){const k=Math.min(1,d/22);mx=dx/d*k;my=dy/d*k}};
       if(hum){
         const n=input(u.t===R.me()?0:1),w=S.was[u.t],A=n.a&&!w.a,P=n.r&&!w.r,H=n.h&&!w.h;S.was[u.t]={a:n.a,r:n.r,h:n.h};
         mx=n.x;my=n.y;const l=len(mx,my);if(l>1){mx/=l;my/=l}if(l>.15){u.fx=mx/Math.min(1,l);u.fy=my/Math.min(1,l)}
-        sp=mine?172:190;
+        sp=(mine?172:190)*(u.t===R.me()?1+R.esp('vitesse'):1);
         if(mine){if(A)this.shoot(u,n.y,.1);else if(P)this.pass(u)}
         else if(H&&u.cool<=0){u.dash=.24;u.cool=.8;if(dist(u)<110){const d=dist(u)||1;u.fx=(b.x-u.x)/d;u.fy=(b.y-u.y)/d}R.tone([[130,0,.1]],'sawtooth')}
         else if(P&&b.own?.t===u.t){S.C.push({x:u.x,y:u.y-90,vx:0,vy:-60,l:.8,s:'Ici !'});this.pass(b.own,u)} // demander la passe

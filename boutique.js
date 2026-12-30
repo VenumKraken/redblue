@@ -28,6 +28,7 @@ const SHOP={
     ['coeur','Maillot cœur',5],['camouflage','Camouflage',10],['flammes','Maillot flammes',15],['arcenciel','Arc-en-ciel',15],['smoking','Smoking',20],['damier','Maillot damier',10],['vagues','Maillot vagues',10],['squelette','Squelette',20],['champion','Maillot de champion',0,'passe']]],
   kart:['Karts',[['rose','Kart bonbon',10],['jungle','Kart jungle',10],['course','Kart de course',15],['nuit','Kart étoilé',15],['flammes','Kart flammes',20],['arc','Kart arc-en-ciel',20],['or','Kart en or',35],['glace','Kart de glace',15],['tigre','Kart tigre',20],['lave','Kart de lave',30],['soucoupe','Kart soucoupe',0,'passe'],['dragon','Kart dragon',0,'passe']]],
   parachute:['Parachute',[]],
+  esprit:['Esprits',Object.entries(R.ESPRITS).sort((a,b)=>R.espRang(b[0])-R.espRang(a[0])).map(([id,e])=>[id,e.n,0,'esprit'])], // à trouver dans les coffres, jamais en vente
   ballon:['Ballons',[['plage','Ballon de plage',10],['sourire','Ballon sourire',10],['pasteque','Pastèque',15],['terre','Planète Terre',15],['boss','Ballon du Boss',20],['or','Ballon en or',35],['basket','Ballon de basket',10],['oeil','Gros œil',15],['bonbon','Ballon bonbon',15],['lune','La Lune',25],['diamant','Ballon diamant',0,'passe'],['feu','Ballon de feu',0,'passe']]]
 };
 const CHEST={50:{n:'Coffre rare',c:['#8fa3c7','#5f739b','#dfe8fa'],k:1,d:'1 personnage rare + 1 autre objet'},100:{n:'Coffre légendaire',c:['#ffb52e','#c97f00','#fff0a8'],k:2,d:'1 personnage légendaire + 2 autres objets'},200:{n:'Méga pack',k:8,a:3}};
@@ -64,10 +65,10 @@ function sell(ref){
 }
 let flips=null,found='';
 function openPack(got,t,i,l){
-  const star=got[0],cards=[...got.slice(1).sort((a,b)=>a[3]-b[3]),star],left=new Set(cards.keys());
-  const box=$('pbox'),end=()=>{const z=!left.size;$('pall').hidden=z;$('pwear').hidden=$('pok').hidden=!z;$('pmsg').textContent=z?(star.dbl?`Pack ouvert ! Tu as maintenant ${s_(nbDbl())} à échanger.`:`Incroyable ! Tu as trouvé ${star[2]} !`):`Touche les cartes pour les retourner. Encore ${left.size} !`};
-  const flip=q=>{if(!left.delete(q))return;const[k,id,n,pr]=cards[q],r=q===cards.length-1?3:pr>=70?4:pr>=25?2:pr>=15?1:0,b=$('pcards').children[q];
-    b.className='up r'+r;b.style.animationDelay='0s';b.removeAttribute('aria-label');b.innerHTML=`${pic(k,id,t,i,l)}<b>${n}</b><small>${cards[q].dbl?'Double !':['Commun','Rare','Épique','Mythique','Légendaire'][r]}</small>${k==='arme'?'<em>Arme</em>':''}`;
+  const star=got[0],cards=[...got.slice(1).sort((a,b)=>a[3]-b[3]),star],left=new Set(cards.keys()),esp=got.find(g=>g[0]==='esprit');
+  const box=$('pbox'),end=()=>{const z=!left.size;$('pall').hidden=z;$('pwear').hidden=$('pok').hidden=!z;$('pmsg').textContent=z?(esp?`Incroyable ! ${esp[2]} est à toi. Va le mettre dans l'onglet Esprits !`:star.dbl?`Pack ouvert ! Tu as maintenant ${s_(nbDbl())} à échanger.`:`Incroyable ! Tu as trouvé ${star[2]} !`):`Touche les cartes pour les retourner. Encore ${left.size} !`};
+  const flip=q=>{if(!left.delete(q))return;const[k,id,n,pr]=cards[q],r=q===cards.length-1?3:k==='esprit'?[0,1,2,4,3][R.espRang(id)]:pr>=70?4:pr>=25?2:pr>=15?1:0,b=$('pcards').children[q];
+    b.className='up r'+r;b.style.animationDelay='0s';b.removeAttribute('aria-label');b.innerHTML=`${pic(k,id,t,i,l)}<b>${n}</b><small>${cards[q].dbl?'Double !':k==='esprit'?R.ESPR[R.espRang(id)][0]:['Commun','Rare','Épique','Mythique','Légendaire'][r]}</small>${k==='arme'?'<em>Arme</em>':k==='esprit'?'<em>Esprit !</em>':''}`;
     R.tone(r===3?[[523,0,.12],[659,.11,.12],[784,.22,.12],[1047,.33,.15],[1319,.46,.5]]:r?[[660,0,.1],[880,.09,.1],[1100,.18,.2]]:[[520,0,.08],[660,.07,.12]],'triangle');end()};
   flips=flip;
   $('pmsg').textContent='Touche le pack pour l\'ouvrir !';box.hidden=false;box.className='';box.innerHTML=packSvg();$('pcards').innerHTML='';for(const b of['pall','pwear','pok'])$(b).hidden=true;
@@ -87,6 +88,7 @@ function tirage(p){
   const all=Object.entries(SHOP).flatMap(([k,[,l]])=>l.filter(x=>!x[3]).map(x=>[k,...x])),A=CHEST[p].a||0,got=[['perso',...star]];
   const draw=(L,n)=>{const old=L.filter(mine),fresh=L.filter(g=>!mine(g));while(n-->0)got.push(pick(fresh.length&&(!old.length||Math.random()<.5)?fresh:old))};
   draw(A?all.filter(g=>g[0]==='arme'):[],A);draw(A?all.filter(g=>g[0]!=='arme'):all,CHEST[p].k-A);
+  const es=R.tireEsprit(p,id=>B.owned.includes('esprit-'+id));if(es)got[got.length-1]=['esprit',es,'Esprit '+R.ESPRITS[es].n,99]; // il prend la place du dernier objet
   for(const g of got){const key=own_(g[0],g[1]);if(mine(g)){g.dbl=true;dbl()[key]=(dbl()[key]||0)+1}else B.owned.push(key)}
   return got;
 }
@@ -96,7 +98,7 @@ function openChest(p,free){
   note='';found='Trouvé : '+got.map(g=>g[2]+(g.dbl?' (double)':'')).join(', ')+'.'; // affiché seulement après l'ouverture
   if(p===200)return openPack(got,t,i,l);
   $('lt').textContent=CHEST[p].n;$('lbox').innerHTML=chestSvg(p);
-  $('lgot').innerHTML=got.map(([k,id,n],q)=>`<div>${pic(k,id,t,i,l)}<b>${n}</b><small>${got[q].dbl?'Double !':q?SHOP[k][0]:p===100?'Légendaire':'Rare'}</small></div>`).join('');
+  $('lgot').innerHTML=got.map(([k,id,n],q)=>`<div>${pic(k,id,t,i,l)}<b>${n}</b><small>${got[q].dbl?'Double !':k==='esprit'?R.ESPR[R.espRang(id)][0]:q?SHOP[k][0]:p===100?'Légendaire':'Rare'}</small></div>`).join('');
   $('lwear').textContent='Mettre : '+star[1];$('lwear').onclick=()=>{look().perso=star[0];R.saveBank();$('loot').close()};
   $('loot').showModal();
   R.tone([[140,0,.1],[150,.3,.1],[160,.6,.1],[170,.9,.1],[523,1.2,.15],[659,1.35,.15],[784,1.5,.15],[1047,1.65,.5]],'triangle');
@@ -181,9 +183,9 @@ const armeSvg=(t,id)=>`<svg viewBox="-26 -21 52 42" aria-hidden="true">${R.ARMES
 const paths=p=>p.map(([d,f])=>`<path d="${d}" fill="${f}"/>`).join('');
 const kartSvg=(t,i,id)=>{const k=R.KART[id];return`<svg viewBox="-19 -37 38 38" style="overflow:visible" aria-hidden="true"><ellipse rx="18" ry="3" fill="#0002"/><path d="M-17 -10h7v10h-7zM10 -10h7v10h-7z" fill="#1c1330"/><rect x="-12" y="-11" width="24" height="8.500" rx="3" fill="${k.c[1]}"/>${R.sprite(t,i,1).replace('<svg ','<svg x="-13" y="-37.200" width="26" height="33.800" ')}<rect x="-11" y="-14" width="22" height="9" rx="3" fill="${k.c[0]}"/>${paths(k.p)}<circle cy="-9.500" r="3.700" fill="#fff"/><text y="-7.400" font-size="6" text-anchor="middle" fill="#1c1330" font-family="Lilita One,Impact,sans-serif">${i+1}</text><rect x="-13" y="-5" width="26" height="2.400" fill="#c3ccdd"/></svg>`};
 const ballSvg=id=>`<svg viewBox="-14 -15 28 30" aria-hidden="true"><ellipse cy="12" rx="9" ry="2" fill="#0002"/><circle r="10" fill="${R.BALL[id].c}"/>${paths(R.BALL[id].p)}<circle r="10" fill="none" stroke="#1c1330" stroke-width="1.500"/></svg>`;
-const pic=(k,id,t,i,l)=>k==='kart'?kartSvg(t,i,id):k==='ballon'?ballSvg(id):k==='arme'?armeSvg(t,id):R.sprite(t,i,1,{...l,[k]:id});
+const pic=(k,id,t,i,l)=>k==='kart'?kartSvg(t,i,id):k==='ballon'?ballSvg(id):k==='arme'?armeSvg(t,id):k==='esprit'?R.espSvg(id):R.sprite(t,i,1,{...l,[k]:id});
 // le ballon et les armes sont les mêmes pour tout le monde ; le reste habille « mon personnage » (le numéro 1 de mon clan)
-const slot=k=>k==='ballon'?B.looks.jeu||={}:look();
+const slot=k=>k==='ballon'||k==='esprit'?B.looks.jeu||={}:look();
 // armes : on garde toutes celles qu'on a ; eq() = les 2 emportées, main = la touche qu'on est en train de régler (0 = O, 1 = I)
 const BASE=[['pistolet','Pistolet',0],['canon','Gros canon',0]],item=(k,id)=>(k==='arme'?[...BASE,...SHOP.arme[1]]:SHOP[k]?.[1]||[]).find(x=>x[0]===id);
 let main=0;
@@ -248,7 +250,7 @@ const rarete=id=>{ // 0 à 6
     for(const s of R.SAISONS){for(const l of s.lots)if(l[0]==='perso')rang[l[1]]=3;for(const l of Object.values(s.prem))if(l[0]==='perso')rang[l[1]]=4}
     for(const[id,v]of Object.entries(R.VARI))if(v[2]&&rang[id])rang[id]=v[2]>1?6:5}
   return rang[id]||0};
-R.rarete=id=>RARE[rarete(id)];R.force=u=>u?1+RARE[rarete(R.tenue(u.t,u.i).perso)][1]/100:1;
+R.rarete=id=>RARE[rarete(id)];R.force=u=>u?(1+RARE[rarete(R.tenue(u.t,u.i).perso)][1]/100)*(u.human&&u.t===R.me()?1+R.esp('force'):1):1;
 const etiq=id=>{const[n,d,c]=R.rarete(id);return`<small class="rar" style="background:${c}">${n}${d?` : dégâts +${d} %`:''}</small>`};
 // ---------- les parachutes : un motif et deux couleurs, au choix et gratuits ----------
 const MOTIFS={raies:'Rayures',damier:'Damier',pois:'Pois',etoiles:'Étoiles',coeurs:'Cœurs',eclairs:'Éclairs',sourires:'Sourires',flammes:'Flammes',spirale:'Spirale',anneaux:'Anneaux',quartiers:'Quartiers',arc:'Arc-en-ciel',uni:'Tout simple'};
@@ -291,8 +293,8 @@ function regleChute(v){
 const favs=()=>B.fav||=[];
 function card(k,x,t,i,l){
   const[id,n,,ch]=x,p=price(x);
-  const a=k==='arme'&&R.ARMES[id],pos=a?eq().indexOf(id):-1,key=own_(k,id),own=a?mineA(id):B.owned.includes(key),on=a?pos>=0:slot(k)[k]===id,f=k+':'+id,F=favs().includes(f),psn=(ch==='passe'||ch==='semaine'&&!dispo(id))&&!own,lock=ch>0&&!own;
-  return`<div class="it"><button data-k="${k}" data-i="${id}" class="${on?'on':own?'own':psn?'ps':B.coins<p?'poor':''}">${pic(k,id,t,i,l)}<b>${n}</b>${a?`${own?`<em>Niveau ${lvl(id)}</em>${pips(lvl(id))}`:''}<small>${a.d}<br>${a.slot?'Lourde':'Légère'}, ${stat(id).dmg} de dégâts${a.side?' x'+a.side.length:a.fan?' x'+a.fan.length:''}${own?`<br>${stat(id).ammo} tirs, recharge ${sec(stat(id).load)}`:''}</small>`:k==='perso'?`${etiq(id)}<small>Pouvoir : ${R.POWERS?.[id]?.n||''}${lock?`<br>ou dans le ${CHEST[ch].n.toLowerCase()} à ${ch}`:''}</small>`:lock?`<small>ou dans le ${CHEST[ch].n.toLowerCase()} à ${ch}</small>`:''}<span>${on?(a?'Touche '+'OI'[pos]:'Porté : retirer'):own?(a?'Emporter':'Mettre'):psn?ch==='semaine'?'Reviendra un jour':palier(k,id):`<i class="coin"></i>${p}`}</span></button>
+  const a=k==='arme'&&R.ARMES[id],pos=a?eq().indexOf(id):-1,key=own_(k,id),own=a?mineA(id):B.owned.includes(key),on=a?pos>=0:slot(k)[k]===id,f=k+':'+id,F=favs().includes(f),psn=(ch==='passe'||ch==='semaine'&&!dispo(id)||ch==='esprit')&&!own,lock=ch>0&&!own;
+  return`<div class="it"><button data-k="${k}" data-i="${id}" class="${on?'on':own?'own':psn?'ps':B.coins<p?'poor':''}">${pic(k,id,t,i,l)}<b>${n}</b>${a?`${own?`<em>Niveau ${lvl(id)}</em>${pips(lvl(id))}`:''}<small>${a.d}<br>${a.slot?'Lourde':'Légère'}, ${stat(id).dmg} de dégâts${a.side?' x'+a.side.length:a.fan?' x'+a.fan.length:''}${own?`<br>${stat(id).ammo} tirs, recharge ${sec(stat(id).load)}`:''}</small>`:k==='esprit'?`${own?`<em>Niveau ${R.espNiv(id)}</em>${pips(R.espNiv(id))}<small>${R.espReste(id)?`Encore ${R.espReste(id)} victoire${R.espReste(id)>1?'s':''} pour le niveau ${R.espNiv(id)+1}`:'Niveau maximum !'}</small>`:''}${R.espTxt(id)}`:k==='perso'?`${etiq(id)}<small>Pouvoir : ${R.POWERS?.[id]?.n||''}${lock?`<br>ou dans le ${CHEST[ch].n.toLowerCase()} à ${ch}`:''}</small>`:lock?`<small>ou dans le ${CHEST[ch].n.toLowerCase()} à ${ch}</small>`:''}<span>${on?(a?'Touche '+'OI'[pos]:'Porté : retirer'):own?(a?'Emporter':'Mettre'):psn?ch==='esprit'?id==='redblue'?'Dans le Méga pack':['','Dans tous les coffres','Coffre légendaire ou Méga pack','Dans le Méga pack'][R.ESPRITS[id].g]:ch==='semaine'?'Reviendra un jour':palier(k,id):`<i class="coin"></i>${p}`}</span></button>
     <button class="fav" data-f="${f}" aria-pressed="${F}" aria-label="${F?'Retirer des favoris':'Mettre en favori'} : ${n}"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.500L2.500 11Q0 4.500 5 2Q10 .800 12 5.500Q14 .800 19 2Q24 4.500 21.500 11Z"/></svg></button>${a&&own?upBtn(id):''}${own?rbtn(f,[[k,id]]):''}</div>`;
 }
 // ---------- le passe de combat ----------
@@ -331,6 +333,9 @@ let page=null; // null : la page où se trouve le joueur
 let pv=0; // 0 : récompenses du passe normal, 1 : Premium
 let askP='';
 R.passStars=n=>{
+  const ch=R.esp('chance');if(ch){B.coins+=ch;R.saveBank()} // l'esprit de la chance donne des pièces à chaque partie finie
+  return(n===2?R.espVictoire():'')+(ch?`<p class="cupline"><b>+${ch} pièces</b> grâce à ${R.ESPRITS[R.esprit()].n} !</p>`:'')+xpFin(n)};
+const xpFin=n=>{
   saison();
   const p=pas(),N=maxi(),max=N*PASS.par,a=tier();if(p.st>=max)return'';n*=p.prem?4:2;p.st=Math.min(max,p.st+n);R.saveBank();const b=tier();
   return`<p class="cupline"><b>+${n*XP} XP</b>. ${b>a?`Tu passes au <b>niveau ${b}</b> !${p.own?' Va voir tes récompenses à la boutique.':''}`:`Niveau ${b}, encore ${left()} XP pour le niveau ${b+1}.`}</p>`};
@@ -440,7 +445,7 @@ const showCal=(t,i,l)=>{
 // ---------- le casier : tout ce que le joueur possède, rangé par type ----------
 const showCasier=(t,i,l)=>{
   const a=(k,x)=>k==='arme'?mineA(x[0]):B.owned.includes(own_(k,x[0])),NOM={perso:'Skins'};let nb=0;
-  const h=['perso','arme','chapeau','acc','maillot','kart','ballon'].map(k=>{const L=SHOP[k][1].filter(x=>a(k,x));nb+=L.length;
+  const h=['perso','esprit','arme','chapeau','acc','maillot','kart','ballon'].map(k=>{const L=SHOP[k][1].filter(x=>a(k,x));nb+=L.length;
     return`<h2 class="sec">${NOM[k]||SHOP[k][0]} (${L.length})</h2>`+(L.length?L.map(x=>card(k,x,t,i,l)).join(''):`<p class="vide">Rien pour l'instant.</p>`)}).join('');
   return`<div class="pz cas"><div><h2>Mon casier</h2><p><b>${nb} objet${nb>1?'s':''}</b> à toi. Touche un objet pour le mettre ou l'enlever.</p></div></div>`+h;
 };
@@ -451,7 +456,7 @@ const showSem=(t,i,l)=>{
 };
 let cat='perso',note='';
 // clé d'achat : les karts, ballons et armes ont un préfixe, car « or » ou « flammes » existent dans plusieurs rayons
-const own_=(k,id)=>k==='kart'||k==='ballon'||k==='arme'?k+'-'+id:id;
+const own_=(k,id)=>k==='esprit'||k==='kart'||k==='ballon'||k==='arme'?k+'-'+id:id;
 const look=()=>B.looks['00']||={};
 function show(){saison();
   const t=R.me(),i=0,l=look();
@@ -462,6 +467,7 @@ function show(){saison();
   if(cat==='casier')$('sgrid').innerHTML=showCasier(t,i,l);
   else if(cat==='cadeau')$('sgrid').innerHTML=showCal(t,i,l);
   else if(cat==='semaine')$('sgrid').innerHTML=showSem(t,i,l);
+  else if(cat==='esprit')$('sgrid').innerHTML=[4,3,2,1].map(r=>{const L=SHOP.esprit[1].filter(x=>R.espRang(x[0])===r),h=L.filter(x=>B.owned.includes('esprit-'+x[0])).length;return`<h2 class="sec esr" style="background:${R.ESPR[r][1]}">${R.ESPR[r][0]} <small>${h} sur ${L.length}</small></h2>`+L.map(x=>card('esprit',x,t,i,l)).join('')}).join('');
   else if(cat==='parachute'){$('sgrid').innerHTML=showChute(t,i);peintChute()}
   else if(cat==='passe')$('sgrid').innerHTML=showPass(t,i,l);
   else if(cat==='echange'){
@@ -469,7 +475,7 @@ function show(){saison();
     $('sgrid').innerHTML=`<div class="dbls"><h2>Tes doubles : ${nbDbl()}</h2><div>${mine.length?mine.map(([k,id,n,...r])=>`<figure>${pic(k,id,t,i,k==='perso'?{}:l)}<figcaption>${n}<b>x${dbl()[own_(k,id)]}</b></figcaption><button class="sell" data-v="${own_(k,id)}" aria-label="Vendre un double : ${n}">Vendre <i class="coin"></i>${resale([id,n,...r])}</button></figure>`).join(''):'<p>Tu n\'as pas encore de double. Ouvre des coffres ou des Méga packs pour en trouver !</p>'}</div>${mine.length?`<button class="sell all" data-v="*">${askV?'Sûr ? Touche encore':`Tout vendre <i class="coin"></i>${dblV()}`}</button>`:''}<h2>${want.length?'Choisis le personnage que tu veux':'Bravo, tu as tous les personnages !'}</h2></div>`
       +want.map(x=>`<button data-x="${x[0]}" class="${armed===x[0]?'on':nbDbl()<cost(x)?'poor':''}">${R.sprite(t,i,1,{perso:x[0]})}<b>${x[1]}</b><span>${armed===x[0]?'Confirmer ?':s_(cost(x))}</span></button>`).join('');
   }else if(cat==='coffre')$('sgrid').innerHTML=[200,100,50].map(p=>{const left=inChest(p).length;
-    return`<button data-p="${p}" class="${B.coins<p?'poor':''}">${chestSvg(p)}<b>${CHEST[p].n}</b><p>${CHEST[p].d||'9 cartes à retourner : 1 personnage mythique, 3 armes et 5 autres objets'}. ${left?`Encore ${left} personnage${left>1?'s':''} à trouver ici.`:'Tu as tous ses personnages : le prochain sera un double.'} Chaque autre objet : 1 chance sur 2 d'être un double.</p><span><i class="coin"></i>${p}</span></button>`}).join('');
+    return`<button data-p="${p}" class="${B.coins<p?'poor':''}">${chestSvg(p)}<b>${CHEST[p].n}</b><p>${CHEST[p].d||'9 cartes à retourner : 1 personnage mythique, 1 esprit, 3 armes et 4 autres objets'}. ${left?`Encore ${left} personnage${left>1?'s':''} à trouver ici.`:'Tu as tous ses personnages : le prochain sera un double.'} Chaque autre objet : 1 chance sur 2 d'être un double.</p><p><b class="ces">${SHOP.esprit[1].every(x=>B.owned.includes('esprit-'+x[0]))?'Tu as déjà tous les esprits !':p===200?'1 esprit garanti':`Esprit : ${R.chanceEsp(p)} % de chance`}</b></p><span><i class="coin"></i>${p}</span></button>`}).join('');
   else if(cat==='arme'){
     const L=[...BASE,...SHOP.arme[1]],have=L.filter(x=>mineA(x[0])),buy=L.filter(x=>!mineA(x[0])&&visible('arme',x)),row=(h,L)=>L.length?`<h2 class="sec">${h}</h2>`+L.map(x=>card('arme',x,t,i,l)).join(''):'';
     $('sgrid').innerHTML=kit()+row('Mes armes',have)+row('À acheter',buy);
@@ -485,7 +491,7 @@ function show(){saison();
       +R.SAISONS.map((s,n)=>bloc(`Saison ${n+1} : ${s.n}`,par([...s.lots,...Object.values(s.prem)]
         .filter(l=>l[0]==='perso').map(l=>l[1]).filter(d=>n===pas().s%R.SAISONS.length||B.owned.includes(d))))).join('');
   }else $('sgrid').innerHTML=SHOP[cat][1].filter(x=>visible(cat,x)).map(x=>card(cat,x,t,i,l)).join('');
-  $('snote').textContent=note||(cat==='passe'&&pas().msg)||(cat==='casier'?'Tout ce que tu as gagné ou acheté est ici.':cat==='cadeau'?'Touche le cadeau du jour pour l\'ouvrir.':cat==='parachute'?'Ton parachute est au Battle Royale, quand tu sautes du bus.':cat==='perso'?'Plus un skin est rare, plus ses attaques font de dégâts !':cat==='semaine'?'De nouveaux skins arrivent chaque lundi.':cat==='passe'?'Joue, gagne de l\'XP et monte jusqu\'au niveau 100, ou 200 avec le Premium.':cat==='tenue'?'Les tenues complètes des autres personnages. Tu ne paies que les objets qui te manquent.':cat==='favori'?'Tes objets préférés. Touche le cœur pour en enlever un.':cat==='arme'?'Choisis les 2 armes que tu emportes à la guerre, et améliore-les jusqu\'au niveau 10.':cat==='echange'?'Échange tes doubles contre un personnage que tu n\'as pas, ou vends-les pour des pièces.':cat==='coffre'?'Achète un coffre ou le Méga pack avec tes pièces et découvre ce qu\'il y a dedans !':'Touche un objet pour l\'acheter ou le mettre.');
+  $('snote').textContent=note||(cat==='passe'&&pas().msg)||(cat==='casier'?'Tout ce que tu as gagné ou acheté est ici.':cat==='cadeau'?'Touche le cadeau du jour pour l\'ouvrir.':cat==='parachute'?'Ton parachute est au Battle Royale, quand tu sautes du bus.':cat==='esprit'?`Tu as ${B.owned.filter(x=>x.startsWith('esprit-')).length} esprits sur ${SHOP.esprit[1].length}. ${B.owned.some(x=>x.startsWith('esprit-'))?'Gagne des parties avec ton esprit : il monte de niveau !':'Trouve-les dans les coffres !'}`:cat==='perso'?'Plus un skin est rare, plus ses attaques font de dégâts !':cat==='semaine'?'De nouveaux skins arrivent chaque lundi.':cat==='passe'?'Joue, gagne de l\'XP et monte jusqu\'au niveau 100, ou 200 avec le Premium.':cat==='tenue'?'Les tenues complètes des autres personnages. Tu ne paies que les objets qui te manquent.':cat==='favori'?'Tes objets préférés. Touche le cœur pour en enlever un.':cat==='arme'?'Choisis les 2 armes que tu emportes à la guerre, et améliore-les jusqu\'au niveau 10.':cat==='echange'?'Échange tes doubles contre un personnage que tu n\'as pas, ou vends-les pour des pièces.':cat==='coffre'?'Achète un coffre ou le Méga pack avec tes pièces et découvre ce qu\'il y a dedans !':'Touche un objet pour l\'acheter ou le mettre.');
 }
 $('shop').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(!d.x)armed='';if(!d.r)askR='';if(d.g!=='buy'&&d.g!=='plus')askP='';if(d.v!=='*')askV=false;
@@ -505,7 +511,8 @@ $('shop').addEventListener('click',e=>{
   else if(d.i){
     const k=d.k,x=SHOP[k][1].find(x=>x[0]===d.i),[id,n,,ch]=x,p=price(x),l=slot(k),F=k,key=own_(k,id);
     if(l[F]===id){delete l[F];note=`${n} : retiré.`}
-    else if(B.owned.includes(key)){l[F]=id;note=`${n} : mis !`}
+    else if(B.owned.includes(key)){l[F]=id;note=k==='esprit'?`${n} te suit maintenant dans tous les jeux !`:`${n} : mis !`}
+    else if(ch==='esprit')note=`${n} n'est pas à vendre : cherche-le dans les coffres !`;
     else if(ch==='semaine'&&!dispo(id))note=`${n} : ce skin limité n'est pas en vente cette semaine.`;
     else if(ch==='passe')note=`${n} : ${ou(k,id)}.`;
     else if(B.coins>=p){achat(key,p);B.coins-=p;B.owned.push(key);l[F]=id;note=k==='ballon'?`${n} : acheté ! Il sera dans tes matchs de foot.`:k==='kart'?`${n} : acheté ! Tu le conduiras dans la course de karts.`:`${n} : acheté et mis ! Il est aussi sur ton personnage dans les jeux.`;R.tone([[660,0,.1],[880,.1,.1],[1100,.2,.25]],'triangle')}

@@ -96,8 +96,9 @@ function world(){
   const vm={},voile=e=>{const o=R.chute(e);return vm[o.m+o.a+o.b]||=(()=>{const t=new T.CanvasTexture(R.toile(o));return new T.MeshLambertMaterial({map:t,side:T.DoubleSide,emissive:'#ffffff',emissiveMap:t,emissiveIntensity:.3})})()};
   const vg=new T.SphereGeometry(2.3,24,8,0,TAU,0,Math.PI*.42).scale(1,.8,1),fg=new T.BufferGeometry();{const L=[];for(let k=0;k<8;k++){const a=k*TAU/8;L.push(Math.cos(a)*2.22,.45,Math.sin(a)*2.22,0,-2.5,0)}fg.setAttribute('position',new T.Float32BufferAttribute(L,3))}
   const rouge=mat(PAINT[0]),chutes=Array.from({length:100},()=>{const q=new T.Group();q.v=mesh(vg,rouge,0,0,0,q);q.add(new T.LineSegments(fg,new T.LineBasicMaterial({color:'#ffffff'})));q.visible=false;sc.add(q);return q});
+  const esp=new T.Sprite(new T.SpriteMaterial({transparent:true,depthTest:false,fog:false}));esp.renderOrder=9;esp.visible=false;cam.add(esp);
   const hand=new T.Group();hand.scale.setScalar(.72);cam.add(hand);
-  return{bus,props,voile,chutes,ren,sc,cam,tree,boxM,clouds,balls,bm,spl,sm,spr,hand,wall,mt,rings,beams,holes,sp:0,held:'',tex:{}};
+  return{esp,bus,props,voile,chutes,ren,sc,cam,tree,boxM,clouds,balls,bm,spl,sm,spr,hand,wall,mt,rings,beams,holes,sp:0,held:'',tex:{}};
 }
 // personnage en image : de face ou de dos, deux pas de marche
 function tex(t,i,back,ph){
@@ -285,7 +286,7 @@ const G=R.games.ile={
   },
   damage(e,d,by,hx,hz){
     const S=this.state;if(e.dead>0||e.fly||e.inv>0||e.gold>0||S.over||S.t<(royal?12:5.5))return; // 12 s de préparation en mode dernier debout
-    d*=R.force(by);if(cent&&by&&!by.human)d*=e.human?.7:(S.t<90?.17:.25)/(by.pow||1); /* à 100, la bataille doit durer */d=Math.max(1,Math.round(d));const a=Math.min(e.sh,d);e.sh-=a;e.hp-=d-a;
+    d*=R.force(by);if(e===this.state.me)d*=1-R.esp('garde');if(cent&&by&&!by.human)d*=e.human?.7:(S.t<90?.17:.25)/(by.pow||1); /* à 100, la bataille doit durer */d=Math.max(1,Math.round(d));const a=Math.min(e.sh,d);e.sh-=a;e.hp-=d-a;
     if(e===S.me){if(by)S.hurt.push({a:Math.atan2(by.x-e.x,by.z-e.z),l:1});R.tone([[180,0,.12]],'sawtooth')}
     if(by===S.me){S.mark=.2;this.say('-'+d,e.x,e.y+2.3,e.z,.7);R.tone([[700,0,.05]],'triangle')}
     if(!e.human&&by){e.see=by;e.think=.3}
@@ -339,7 +340,7 @@ const G=R.games.ile={
         u.yaw=wrap(u.yaw-mx*S.sens-((key('ArrowRight')?1:0)-(key('ArrowLeft')?1:0)+edge)*2.1*dt);u.pitch=clamp(u.pitch-my*S.sens,-1.35,1.35);mx=my=0;
         if(clicks){const k=u.sel>2?u.old:((u.sel+Math.sign(clicks))%3+3)%3;clicks=0;this.pick(u,k)}
         let r=(key('d')?1:0)-(key('a')?1:0)+n.x,f=(key('w','ArrowUp')?1:0)-(key('s','ArrowDown')?1:0)-n.y;const l=Math.max(1,len(r,f));r/=l;f/=l;
-        ax=-Math.sin(u.yaw)*f+Math.cos(u.yaw)*r;az=-Math.cos(u.yaw)*f-Math.sin(u.yaw)*r;sp=u.heal>0?5:8.2;jump=key('n','b')||n.r;
+        ax=-Math.sin(u.yaw)*f+Math.cos(u.yaw)*r;az=-Math.cos(u.yaw)*f-Math.sin(u.yaw)*r;sp=(u.heal>0?5:8.2)*(1+R.esp('vitesse'));jump=key('n','b')||n.r;
         if(key(' ')||n.a)this.use(u);S.bob+=len(ax,az)*dt*9;
       }else{
         const lv=!sol&&u.t===me.t?LV.normal:S.lv;sp=lv.sp;u.gap=lv.gap;u.pow=lv.dmg;u.think-=dt;if((u.chg-=dt)<=0&&!u.see){u.chg=18+Math.random()*14;u.arm=R.botArmes();u.am=u.arm.map(a=>a.ammo);u.sel=0;u.load=0} // il trouve de nouvelles armes
@@ -407,6 +408,7 @@ const G=R.games.ile={
     V.bus.visible=!!S.bus;if(S.bus){const b=S.bus;V.bus.position.set(b.x,b.y,b.z);V.bus.rotation.set(0,b.yaw,Math.sin(S.t*1.3)*.04);for(const p of V.props)p.rotation.z=S.t*23}
     for(let k=S.U.length;k<V.spr.length;k++)V.spr[k].visible=V.spr[k].shade.visible=V.chutes[k].visible=false;
     S.U.forEach((e,k)=>{const q=V.chutes[k];q.visible=e.fly===2&&!!e.voile;if(q.visible){q.v.material=V.voile(e);q.position.set(e.x,e.y+3.9,e.z);q.rotation.set(clamp(e.vz*.02,-.2,.2),0,clamp(-e.vx*.02,-.2,.2))}});
+    {const id=R.esprit(),m=id&&R.espImg(id),q=V.esp;q.visible=!!m&&!dead&&m.complete&&m.naturalWidth>0;if(q.visible){if(q.k!==id){q.k=id;const cv=document.createElement('canvas');cv.width=272;cv.height=288;cv.getContext('2d').drawImage(m,0,0,272,288);q.material.map=new T.CanvasTexture(cv);q.material.map.minFilter=T.LinearFilter;q.material.needsUpdate=true}const s=performance.now()/1000,L=rw>rh;q.position.set((L?-.95:-.42)+Math.sin(s*1.3)*.04,(L?-.12:-.05)+Math.sin(s*2.6)*.05,-1.6);q.material.rotation=Math.sin(s*2)*.1;q.scale.set(L?.34:.25,L?.36:.265,1)}} // mon esprit flotte à côté de moi
     holdModel(u);V.hand.visible=!dead&&!u.fly;const land=rw>rh,sw=Math.sin(S.swing*Math.PI);V.hand.position.set(land?.36:.2,-.31+Math.abs(Math.cos(S.bob))*.018-(u.load>0?.16*Math.sin(Math.PI*u.load/u.arm[Math.min(1,u.sel)].load):0),-.62+S.kick*.09);V.hand.rotation.set(S.kick*.12-(u.sel===3?sw*1.1:0),.1,u.sel===2?0:.03);
     S.U.forEach((e,k)=>{const m=V.spr[k];m.visible=m.shade.visible=(!e.human||e.fly===2)&&e.fly!==1&&e.dead<=0&&!(e.inv>0&&Math.floor(S.t*9)%2);if(!m.visible)return;
       const tc=[cam.position.x-e.x,cam.position.z-e.z],back=(-Math.sin(e.yaw)*tc[0]-Math.cos(e.yaw)*tc[1])<0?1:0,x=tex(e.t,e.k,back,e.walk&&Math.sin(e.walk)>0?1:0);if(!x){m.visible=false;return}

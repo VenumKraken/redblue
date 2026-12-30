@@ -65,7 +65,7 @@ const G=R.games.guerre={
   save(){return{score:this.state.score}},
   touch(e,b){
     const S=this.state;if(e.inv>0||safe(e)||S.over)return;
-    const dmg=Math.min(e.hp,Math.round((b.dmg||34)*R.force(b.u)));e.hp-=dmg;if(e.human||b.u.human){R.tone([[200,0,.1]],'sawtooth');if(e.hp>0)S.P.push({x:e.x,y:e.y-62,s:'-'+dmg,l:.6})}
+    const dmg=Math.min(e.hp,Math.max(1,Math.round((b.dmg||34)*R.force(b.u)*(e.human&&e.t===R.me()?1-R.esp('garde'):1))));e.hp-=dmg;if(e.human||b.u.human){R.tone([[200,0,.1]],'sawtooth');if(e.hp>0)S.P.push({x:e.x,y:e.y-62,s:'-'+dmg,l:.6})}
     if(e.hp>0)return;
     e.dead=3;e.by=b.u;S.feed.push({a:b.u,b:e,l:5});if(S.feed.length>4)S.feed.shift();
     // éliminé par un vrai joueur : il se transforme en pièces qui volent vers ce joueur
@@ -120,6 +120,7 @@ const G=R.games.guerre={
       const foes=S.U.filter(e=>e.t!==u.t&&e.dead<=0&&(u.human||!has(e,'invisible'))).map(e=>({e,d:Math.hypot(e.x-u.x,e.y-u.y)})).sort((a,b)=>a.d-b.d);
       let mx=0,my=0,sp=165;
       if(u.human){
+        if(u.t===R.me())sp*=1+R.esp('vitesse');
         const n=input(u.t===R.me()?0:1);mx=n.x;my=n.y;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
         if(n.r)this.reload(u);
         if(n.s!==u.slot){u.slot=n.s;if(n.s>=0)this.pick(u,n.s)}

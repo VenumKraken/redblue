@@ -63,7 +63,7 @@ function build(n){
   }
   L.w=X*T;return L;
 }
-const newP=(t,i)=>({t,i,x:90,y:HT-2*T,vx:0,vy:0,cx:90,cy:HT-2*T,face:1,walk:0,ground:true,coy:0,buf:0,was:false,inv:0,hp:3,stars:0,on:null});
+const newP=(t,i)=>({t,i,x:90,y:HT-2*T,vx:0,vy:0,cx:90,cy:HT-2*T,face:1,walk:0,ground:true,coy:0,buf:0,was:false,inv:0,hp:3+(t===R.me()&&i===0&&R.esp('garde')?R.espGrade()>2?2:1:0),stars:0,on:null});
 
 R.NIVEAUX={LEVELS,build};
 const G=R.games.plateforme={
@@ -99,11 +99,11 @@ const G=R.games.plateforme={
     S.pl.forEach((p,n)=>{
       const k=input(S.two?n:0),jump=k.a||k.y<-.55;
       p.inv-=dt;p.buf=jump&&!p.was?.12:p.buf-dt;p.was=jump;
-      const goal=Math.abs(k.x)>.15?k.x*265:0;p.vx+=(goal-p.vx)*Math.min(1,dt*(p.ground?L.glace?3.2:14:L.glace?5:8));
+      const goal=Math.abs(k.x)>.15?k.x*265*(p.t===R.me()&&p.i===0?1+R.esp('vitesse'):1):0;p.vx+=(goal-p.vx)*Math.min(1,dt*(p.ground?L.glace?3.2:14:L.glace?5:8));
       if(k.x)p.face=k.x<0?-1:1;
       p.walk=p.ground&&Math.abs(p.vx)>25?p.walk+dt*15:0;
       p.coy=p.ground?.1:p.coy-dt;
-      if(p.buf>0&&p.coy>0){p.vy=-790;p.buf=p.coy=0;p.ground=false;p.on=null;p.spring=false;R.tone([[380,0,.08],[520,.05,.1]],'triangle')}
+      if(p.buf>0&&p.coy>0){p.vy=-790*(p.t===R.me()&&p.i===0?1+R.esp('force')*.5:1);p.buf=p.coy=0;p.ground=false;p.on=null;p.spring=false;R.tone([[380,0,.08],[520,.05,.1]],'triangle')}
       if(!jump&&!p.spring&&p.vy<-330)p.vy=-330;
       p.vy=Math.min(900,p.vy+2050*L.g*dt);
       // déplacement horizontal
@@ -139,7 +139,7 @@ const G=R.games.plateforme={
     for(const p of S.P){p.l-=dt;p.y-=30*dt}S.P=S.P.filter(p=>p.l>0);
   },
   hud(){const S=this.state,a=S.pl[0],b=S.pl[1],l=p=>`<span>${R.esc(R.nm(p.t,p.i))}</span>`;
-    return S.two?[`<b>${a.stars}</b><span>étoiles</span>`,`<span>étoiles</span><b>${b.stars}</b>`]:[`<b>${a.stars}</b><span>étoiles sur ${S.L.S.length+(S.L.boss?5:0)}</span>`,`<span class="hp" role="img" aria-label="${a.hp} vies">${[0,1,2].map(i=>`<svg viewBox="0 0 24 22"><path d="M12 21L2 11Q-1 4 5 1Q10 0 12 5Q14 0 19 1Q25 4 22 11Z" fill="${i<a.hp?'#ffd21f':'#0005'}"/></svg>`).join('')}</span>`]},
+    return S.two?[`<b>${a.stars}</b><span>étoiles</span>`,`<span>étoiles</span><b>${b.stars}</b>`]:[`<b>${a.stars}</b><span>étoiles sur ${S.L.S.length+(S.L.boss?5:0)}</span>`,`<span class="hp" role="img" aria-label="${a.hp} vies">${Array.from({length:Math.max(3,a.hp)},(_,i)=>i).map(i=>`<svg viewBox="0 0 24 22"><path d="M12 21L2 11Q-1 4 5 1Q10 0 12 5Q14 0 19 1Q25 4 22 11Z" fill="${i<a.hp?'#ffd21f':'#0005'}"/></svg>`).join('')}</span>`]},
   draw(c,w,h){const S=this.state;if(S.two){this.view(c,S.pl[0],0,w/2,h);this.view(c,S.pl[1],w/2,w/2,h);c.fillStyle='#1c1330';c.fillRect(w/2-4,0,8,h)}else this.view(c,S.pl[0],0,w,h)},
   view(c,me,x0,w,h){
     const S=this.state,L=S.L,s=Math.min(h/HT,w/480),W=w/s,V=h/s,up=V-HT,cam=Math.max(0,Math.min(L.w-W,me.x-W*.4));
