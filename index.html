@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 </style>
 <section id="home">
   <header><div class="logo"><span class="lgp" id="lgl" aria-hidden="true"></span><h1 aria-label="RedBlue"><svg viewBox="0 0 400 200" aria-hidden="true"><path d="M200 6l17 36 32-26 3 41 46-14-22 36 54 3-45 25 50 22-54 5 24 36-45-15-8 40-29-27-23 34-20-35-32 26-3-41-46 14 22-36-54-3 45-25-50-22 54-5-24-36 45 15 8-40 29 27z" fill="#ffd21f" stroke="#1c1330" stroke-width="7" stroke-linejoin="round"/></svg><span>Red</span><span>Blue</span></h1><span class="lgp" id="lgr" aria-hidden="true"></span></div><p>6 jeux, 2 clans. Choisis ton camp !</p><div class="clan" role="group" aria-label="Mon clan"><span>Mon clan</span><button data-clan="0"></button><button data-clan="1"></button></div><div class="hb"><span class="purse"><i class="coin"></i><b id="coins">0</b> pièces</span><button id="blv" aria-label="Voir mon niveau et le Passe de combat">Niveau <b>0</b></button><button class="alt" id="bnom"></button><button id="bcal"></button><button class="alt" id="bclas">Classement</button><button class="alt" id="bhist">Historique</button><button class="go" id="bshop">Boutique</button></div></header>
-  <button id="bcup"><span id="bcupi"></span><span><b>La Compétition</b>6 manches, une par jeu, un podium et des milliers de pièces</span><em>Participer</em></button>
+  <button id="bcup"><span id="bcupi"></span><span><b>La Compétition</b>Un tournoi d'échecs : 3 matchs, un podium et des milliers de pièces</span><em>Participer</em></button>
   <div class="cats">
     <button id="cquiz"><svg id="scq" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><span><b>Éducatif</b><i>Le grand quiz 5 contre 5 : devinettes, foot, animaux, école.</i><em>Jouer</em></span></button>
     <button id="cguerre"><svg id="scg" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><span><b>Jeu de guerre</b><i>La bataille de peinture : 5 contre 5, premier à 20 points.</i><em>Jouer</em></span></button>
@@ -280,6 +280,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 @media(prefers-reduced-motion:reduce){.pl .esq{animation:none}}
 #sgrid .ces{display:inline-block;min-height:0;background:#e9dcff;color:var(--ink);border-radius:9px;padding:4px 10px;font:900 15px/1.2 Nunito,system-ui,sans-serif}
 #sgrid .esr{color:var(--ink);border-radius:12px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}#sgrid .esr small{font:900 16px/1 Nunito,system-ui,sans-serif}
+.ech{display:grid;grid-template-columns:minmax(0,auto) minmax(250px,340px);gap:22px;justify-content:center;align-items:start}.ebo{display:grid;gap:8px;width:min(100%,calc(100vh - 230px),720px);min-width:min(100%,340px);width:clamp(300px,calc(100vh - 230px),720px)}
+.epl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:6px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--ink)}
+.epl button{position:relative;aspect-ratio:1;padding:0;border-radius:0;min-height:0;min-width:0;display:block;box-shadow:none;transform:none!important;touch-action:manipulation}.epl .cl{background:#fff1d6}.epl .fo{background:#c9a8f0}.epl .der{background:#ffe07a}.epl .fo.der{background:#f2c84a}
+.epl span{position:absolute;inset:3%;display:block;z-index:1}.epl span svg{width:100%;height:100%;display:block}.epl span[style]{z-index:3;animation:eva .28s ease-out}@keyframes eva{from{transform:translate(calc(var(--x)*106%),calc(var(--y)*106%))}}
+.epl i,.epl em{position:absolute;font:900 clamp(9px,1.5vw,13px)/1 Nunito,system-ui,sans-serif;color:#5b3a86;left:4px;top:4px;z-index:2}.epl em{left:auto;top:auto;right:4px;bottom:3px}
+.epl .sel{background:#ffd21f!important}.epl .pos::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#1f9d4d}.epl .pri{box-shadow:inset 0 0 0 5px #1f9d4d}.epl .ech{background:#ff5a5a!important}.epl .tip{background:#7be495!important}.epl.off button{cursor:default}.epl button:focus-visible{outline:4px solid var(--ink);outline-offset:-4px;z-index:4}
+.ejo{display:flex;align-items:center;gap:10px;background:#3a2370;border-radius:14px;padding:5px 12px;min-height:52px;font-size:18px}.ejo>svg{width:34px;height:42px;flex:none}.ejo.tr{box-shadow:0 0 0 4px var(--sun)}.epr{display:flex;flex-wrap:wrap;margin-left:auto;align-items:center;justify-content:flex-end}.epr svg{width:20px;height:22px;margin-left:-5px}.epr small{font-weight:900;font-size:16px;margin-left:6px}
+.epa{display:grid;gap:12px;background:#3a2370;border-radius:20px;padding:20px;text-align:center}.epa h2,.epa p{margin:0}.eet{min-height:3.9em;display:grid;place-content:center;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:18px;line-height:1.3;display:block;font-weight:700}.epa button:disabled{opacity:.45;cursor:default}
+.epo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.epo button{padding:6px 2px;background:var(--sun);color:var(--ink);display:grid;justify-items:center;border-radius:12px;font-size:14px}.epo svg{width:100%;max-width:56px}
+.efin{display:grid;gap:14px;justify-items:center;text-align:center;background:#fff;color:var(--ink);border-radius:18px;padding:22px 18px}.efin h2,.efin p{margin:0}
+.eap{display:flex;gap:6px;margin:14px 0}.eap span{flex:1;max-width:84px;background:#fff1d6;border-radius:12px;padding:6px}.eap span:nth-child(2n){background:#c9a8f0}.eap svg{display:block;width:100%}
+.arb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.arb section{display:grid;align-content:space-around;gap:10px}.arb h3{margin:0;text-align:center;font-size:20px}.arb ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}.arb li{margin:0;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden}.arb li div{display:flex;align-items:center;gap:8px;padding:5px 10px;min-height:44px}.arb li div+div{border-top:2px solid #e4dfec}.arb svg{width:28px;height:36px;flex:none}.arb b{overflow:hidden;text-overflow:ellipsis;font-size:16px}.arb .moi{background:var(--sun)}.arb .out{background:#dcd6e6;color:#5d5470}.arb .out svg{opacity:.45}.arb .vid{justify-content:center}
+.evs{display:flex;align-items:center;justify-content:center;gap:16px;font-size:20px}.evs svg{width:84px;height:104px}
+@media(max-width:860px){.ech{grid-template-columns:minmax(0,1fr)}.ebo{width:min(100%,560px);min-width:0;margin:0 auto}.epa{order:0;width:min(100%,560px);margin:0 auto;padding:14px;grid-template-columns:1fr 1fr}.epa h2{display:none}.epa .eet,.epa .epo,.epa .efin{grid-column:1/-1}.epa .alt{padding:10px 6px;font-size:15px}.eet{min-height:3.2em}}
+@media(max-width:560px){.arb{grid-template-columns:minmax(0,1fr)}#cupb{padding-inline:8px}.ejo{min-height:44px;font-size:16px;padding:3px 10px}}
+@media(prefers-reduced-motion:reduce){.epl span[style]{animation:none}}
+.eor{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;background:var(--ink);border-radius:12px;padding:8px 12px;font-size:16px}.eor b{font:400 24px/1 "Lilita One",Impact,sans-serif;color:var(--sun)}@media(max-width:860px){.epa .eor{grid-column:1/-1}}
 .pz .tm{background:var(--sun);color:var(--ink);border-radius:14px;padding:12px 18px;font:400 22px/1.15 "Lilita One",Impact,sans-serif;text-align:center}
 #sgrid .now{outline:5px solid var(--sun);outline-offset:-1px}
 #sgrid .ps span{background:#7a2fd0}
@@ -608,8 +625,9 @@ function answer(o){
   const t=S.team,q=Q[S.qi];
   if(o===q[2]){
     S.score[t]++;if(S.who!==null)S.pts[t][S.who]++;
+    const or=bot(t,S.who)?0:100;if(or){S.or=(S.or||0)+or;RVB.bank.coins+=or;RVB.saveBank()} // chaque bonne réponse d'un vrai joueur rapporte 100 pièces
     tone([[523,0,.15],[659,.12,.15],[784,.24,.35]],'triangle');
-    S.msg=`Bravo les ${TEAM[t]}, +1 point ! ${q[5]}`;phase('reveal',bot(t,S.who)?T.quick:T.reveal);draw();
+    S.msg=`Bravo les ${TEAM[t]}, +1 point${or?` et +${or} pièces`:''} ! ${q[5]}`;phase('reveal',bot(t,S.who)?T.quick:T.reveal);draw();
   }else{S.wrong.push(o);miss('Raté !')}
 }
 function miss(why){
@@ -621,7 +639,7 @@ function miss(why){
 }
 function nobody(){S.team=null;S.who=null;S.msg=`Personne ne marque ! ${Q[S.qi][5]}`;phase('reveal',T.reveal);draw()}
 function after(){if(Math.max(...S.score)>=(S.goal||GOAL))win();else next()}
-function win(){S.phase='win';S.gain=S.mode==='1'&&S.score[1-me()]>S.score[me()]?'':award();{const a=S.score[me()],b=S.score[1-me()],w=S.score[0]>S.score[1]?0:1,s=S.mode==='1';RVB.log('quiz',{w:s?a>b?1:0:2,t:`Les ${esc(TEAM[w])} gagnent !`,x:`${S.score[w]} à ${S.score[1-w]}.${s?` Tes bonnes réponses : ${S.pts[me()][0]}.`:''}`,cup:S.cup})}if(S.cup)S.gain=RVB.cup.result(S)+S.gain;S.gain+=RVB.passStars(S.mode==='1'&&S.score[me()]>S.score[1-me()]?2:1);S.team=null;hush();tone([[523,0,.2],[523,.2,.2],[659,.4,.2],[784,.6,.6]],'triangle');draw()}
+function win(){S.phase='win';S.gain=S.mode==='1'&&S.score[1-me()]>S.score[me()]?'':award();{const a=S.score[me()],b=S.score[1-me()],w=S.score[0]>S.score[1]?0:1,s=S.mode==='1';RVB.log('quiz',{w:s?a>b?1:0:2,t:`Les ${esc(TEAM[w])} gagnent !`,x:`${S.score[w]} à ${S.score[1-w]}.${s?` Tes bonnes réponses : ${S.pts[me()][0]}.`:''}`,cup:S.cup})}if(S.cup)S.gain=RVB.cup.result(S)+S.gain;if(S.or)S.gain=`<p class="cupline"><b>+${S.or} pièces</b> grâce à ${S.or/100} bonne${S.or>100?'s':''} réponse${S.or>100?'s':''} !</p>`+S.gain;S.gain+=RVB.passStars(S.mode==='1'&&S.score[me()]>S.score[1-me()]?2:1);S.team=null;hush();tone([[523,0,.2],[523,.2,.2],[659,.4,.2],[784,.6,.6]],'triangle');draw()}
 function step(dt){
   if(!S||S.paused||S.phase==='win')return;
   const was=Math.ceil(S.t);S.t-=dt;
@@ -656,7 +674,7 @@ function draw(){
     const w=S.score[0]>S.score[1]?0:1,m=Math.max(...S.pts[w]),best=S.pts[w].indexOf(m);
     $('win').style.background=w?'var(--blue)':'var(--red)';
     $('win').innerHTML=Array.from({length:36},(_,i)=>`<i class="conf" style="left:${(i*37)%100}%;background:${['#ffd21f','#fff','#7a2fd0'][i%3]};animation-delay:-${(i*.41)%3.5}s"></i>`).join('')
-      +`<h2>Les ${esc(TEAM[w])} gagnent !</h2><p>${S.score[w]} à ${S.score[1-w]}${m?`. Meilleur joueur : ${esc(nm(w,best))} (${m} point${m>1?'s':''})`:''}</p>${S.gain||''}<div class="row">${[0,1,2,3,4].map(i=>sprite(w,i,1)).join('')}</div><div class="btns">${S.cup?'<button class="go" id="back">Voir le classement</button>':'<button class="go" id="again">Revanche</button><button class="go" id="back">Menu</button>'}</div>`;
+      +`<h2>Les ${esc(TEAM[w])} gagnent !</h2><p>${S.score[w]} à ${S.score[1-w]}${m?`. Meilleur joueur : ${esc(nm(w,best))} (${m} point${m>1?'s':''})`:''}</p>${S.gain||''}<div class="row" style="margin-top:44px">${[0,1,2,3,4].map(i=>sprite(w,i,1)).join('')}</div><div class="btns">${S.cup?'<button class="go" id="back">Voir le classement</button>':'<button class="go" id="again">Revanche</button><button class="go" id="back">Menu</button>'}</div>`;
   }
 }
 
@@ -668,7 +686,7 @@ const how=(t,parts)=>{$('howt').textContent='Comment jouer : '+t;$('howb').inner
 $('howok').onclick=()=>$('how').close();
 $('qhow').onclick=()=>how('le quiz',[
   ['Le but',['La première équipe à <b>10 points</b> gagne et reçoit <b>5 pièces</b> pour la boutique. Tu joues <b>un seul personnage</b> : le numéro 1 de ton clan. Les 9 autres sont des robots.']],
-  ['Les étapes',['<b>Chacun son tour</b> : un joueur de ton clan, puis un joueur de l\'autre clan. Le joueur en grand doit répondre.','Quand c\'est à toi, choisis la réponse A, B ou C en 15 secondes. Bonne réponse : <b>1 point</b>.','Si tu te trompes, l\'autre équipe peut voler le point ! Et si un adversaire se trompe, c\'est à toi de le voler, même si ce n\'est pas ton tour.']],
+  ['Les étapes',['<b>Chacun son tour</b> : un joueur de ton clan, puis un joueur de l\'autre clan. Le joueur en grand doit répondre.','Quand c\'est à toi, choisis la réponse A, B ou C en 15 secondes. Bonne réponse : <b>1 point</b> pour ton équipe et <b>100 pièces</b> pour toi !','Si tu te trompes, l\'autre équipe peut voler le point ! Et si un adversaire se trompe, c\'est à toi de le voler, même si ce n\'est pas ton tour.']],
   ['Les touches',['Répondre : <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd>','Pause : <kbd>M</kbd>']]]);
 const menu=()=>{if(S?.cup)return go('cup');S=null;hush();draw()};
 const pause=()=>{if(S.phase==='win')return;S.paused=!S.paused;hush();draw()};
@@ -734,6 +752,7 @@ $('scp').innerHTML=`<rect width="300" height="380" fill="#58bdf5"/><circle cx="2
 <script src="karts.js"></script>
 <script src="ile.js"></script>
 <script src="plateforme.js"></script>
+<script src="echecs.js"></script>
 <script src="coupe.js"></script>
 <script>RVB.boot()</script>
 </body>
