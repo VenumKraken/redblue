@@ -15,7 +15,7 @@ const SHOP={
     ['sarbacane','Sarbacane',30],['bulles','Lance-bulles',35],['etoiles','Lance-étoiles',45],['confettis','Canon à confettis',45],['abeilles','Lance-abeilles',60],['trident','Triple trident',55],['flipper','Super flipper',60],['laser','Rayon arc-en-ciel',70],['souffle','Souffle de dragon',70],['pasteque','Lance-pastèque',80],['artifice','Feu d\'artifice',90],['tornado','Tornade magique',100],
     ['glacons','Lance-glaçons',0,'passe'],['guitare','Guitare électrique',0,'passe'],['pizza','Lance-pizza',0,'passe'],['royal','Canon royal',0,'passe'],['comete','Lance-comètes',0,'passe'],['foudre','Canon foudre',0,'passe']]],
   tenue:['Tenues',[]],
-  perso:['Personnages',[['ninja','Ninja',10],['chat','Chat',10],['robot','Robot',15],['alien','Alien',15],['panda','Panda',20],['dragon','Dragon',30],
+  perso:['Personnages',[['krakenroi','Kraken',500],['krakenor','Roi Kraken doré',1000],['ninja','Ninja',10],['chat','Chat',10],['robot','Robot',15],['alien','Alien',15],['panda','Panda',20],['dragon','Dragon',30],
     ['grenouille','Grenouille',10],['pingouin','Pingouin',15],['lion','Lion',15],['pirate','Pirate',20],['zombie','Zombie',20],['licorne','Licorne',30],
     ['fantome','Fantôme',0,50],['requin','Requin',0,50],['momie','Momie',0,50],['astronaute','Astronaute',0,100],['or','Champion en or',0,100],['galaxie','Galaxie',0,100],['phenix','Phénix',0,200],['yeti','Yéti',0,200],['cyborg','Cyborg',0,200],
     ['citrouille','Citrouille',0,50],['lave','Monstre de lave',0,100],['dino','Dinosaure',0,200],['vampire','Vampire',0,200],['poulpe','Poulpe géant',0,200],
@@ -246,7 +246,7 @@ const RARE=[['Commun',0,'#d9d6e8'],['Rare',10,'#7db4ff'],['Épique',20,'#c78bff'
 let rang=null;
 const rarete=id=>{ // 0 à 6
   if(!id)return 0;
-  if(!rang){rang={};for(const x of SHOP.perso[1])rang[x[0]]=x[3]==='semaine'?3:x[3]?({50:1,100:2,200:3})[x[3]]||3:x[2]>=20?1:0;
+  if(!rang){rang={};for(const x of SHOP.perso[1])rang[x[0]]=['krakenroi','krakenor'].includes(x[0])?6:x[3]==='semaine'?3:x[3]?({50:1,100:2,200:3})[x[3]]||3:x[2]>=20?1:0;
     for(const s of R.SAISONS){for(const l of s.lots)if(l[0]==='perso')rang[l[1]]=3;for(const l of Object.values(s.prem))if(l[0]==='perso')rang[l[1]]=4}
     for(const[id,v]of Object.entries(R.VARI))if(v[2]&&rang[id])rang[id]=v[2]>1?6:5}
   return rang[id]||0};
