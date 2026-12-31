@@ -71,7 +71,7 @@ const G=R.games.plateforme={
   get fields(){return[{k:'players',label:'Joueurs',o:[['1','1 joueur'],['2','2 joueurs (clavier)']]},{k:'level',label:'Niveau',o:LEVELS.map((l,i)=>[String(i),`${i+1}. ${l.name}${(R.bank.plat||[]).includes(i)?' (réussi)':''}`])}]},
   short:'la plateforme',
   help:[['Le but',['Avance vers la droite, ramasse les étoiles et touche la <b>coupe</b>.','Seul, tu as <b>3 vies</b>. À deux, celui qui a le plus d\'étoiles gagne.']],
-    ['Les pièces',['Chaque étoile ramassée vaut <b>1 pièce</b>. Le Boss battu donne 5 étoiles.','Tu gagnes encore <b>5 pièces</b> à chaque niveau réussi. Dépense-les dans la boutique !']],
+    ['Les pièces',['Chaque étoile ramassée vaut <b>10 pièces</b>. Le Boss battu donne 5 étoiles, donc <b>50 pièces</b> !','Tu gagnes encore <b>5 pièces</b> à chaque niveau réussi. Dépense-les dans la boutique !']],
     ['Les touches',['Joueur 1 : <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> pour bouger, <kbd>Espace</kbd> pour sauter','Joueur 2 : <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> pour bouger, <kbd>Entrée</kbd> pour sauter','Seul, tu peux utiliser les touches du joueur 1 ou du joueur 2.','Téléphone ou tablette : le rond à gauche pour bouger, le bouton jaune pour sauter','Pause : <kbd>M</kbd>']],
     ['Les astuces',['Garde le bouton appuyé pour sauter plus haut.','Saute <b>sur la tête</b> des monstres, ne les touche pas de côté.','Le trampoline rouge t\'envoie très haut.','Attention aux pics et aux trous !','Les drapeaux te font repartir de là si tu tombes.','Les Boss sont aux niveaux 3, 8 et 12 : saute 3, 4 ou 5 fois sur leur tête pour les battre.','Les plateformes <b>orange</b> tombent quand tu montes dessus : ne reste pas !','Les plateformes <b>bleues</b> sont des ascenseurs.','Sur la <b>glace</b>, ça glisse. Dans l\'<b>espace</b>, tu sautes très haut !']]],
   init(o,s){
@@ -80,14 +80,14 @@ const G=R.games.plateforme={
   },
   save(){return{}},
   next(o){o.level=String(Math.min(LEVELS.length-1,+o.level+1))},
-  // chaque étoile vaut 1 pièce pour la boutique
-  star(p,n){p.stars+=n;R.bank.coins+=n;R.saveBank()},
+  // chaque étoile vaut 10 pièces pour la boutique
+  star(p,n){p.stars+=n;R.bank.coins+=n*10;R.saveBank()},
   hurt(p,fall){
     const S=this.state;if(!fall&&p.inv>0)return;
     R.tone([[180,0,.25]],'sawtooth');p.inv=1.8;
     if(!S.two)p.hp--;
     if(fall){p.x=p.cx;p.y=p.cy;p.vx=p.vy=0}else p.vy=-430;
-    if(p.hp<=0)S.over={win:false,title:'Oh non !',text:`Plus de vies. Pièces des étoiles gardées : ${p.stars}.`};
+    if(p.hp<=0)S.over={win:false,title:'Oh non !',text:`Plus de vies. Pièces des étoiles gardées : ${p.stars*10}.`};
   },
   step(dt,input){
     const S=this.state,L=S.L;S.t+=dt;
@@ -120,7 +120,7 @@ const G=R.games.plateforme={
       if(p.y>HT+90){this.hurt(p,true);return}
       for(const q of L.C)if(p.x>q.x&&q.x>p.cx){p.cx=q.x;p.cy=q.y;q.on=true}
       for(const b of L.B)if(p.vy>=0&&Math.abs(p.x-b.x)<28&&p.y>b.y-20&&p.y<=b.y+2){p.vy=-1130*Math.sqrt(L.g);p.ground=false;p.coy=0;p.spring=true;b.q=1;R.tone([[300,0,.1],[700,.08,.2]],'triangle')}
-      for(const s of L.S)if(!s.got&&Math.abs(p.x-s.x)<32&&Math.abs(p.y-28-s.y)<42){s.got=true;this.star(p,1);S.P.push({x:s.x,y:s.y-24,l:.7,s:'+1 pièce'});R.tone([[880,0,.08],[1170,.07,.14]],'triangle')}
+      for(const s of L.S)if(!s.got&&Math.abs(p.x-s.x)<32&&Math.abs(p.y-28-s.y)<42){s.got=true;this.star(p,1);S.P.push({x:s.x,y:s.y-24,l:.7,s:'+10 pièces'});R.tone([[880,0,.08],[1170,.07,.14]],'triangle')}
       for(const q of L.K)if(Math.abs(p.x-q.x)<24&&p.y>q.y-20&&p.y<=q.y+2)this.hurt(p);
       for(const e of L.E)if(e.hp>0&&Math.abs(p.x-e.x)<e.w+12&&p.y>e.y-e.h&&p.y-54<e.y){
         if(p.vy>0&&y0<=e.y-e.h*.55){
@@ -132,8 +132,8 @@ const G=R.games.plateforme={
       if(p.x>L.goal-14&&p.y>L.goalY-120&&!S.over){
         const more=S.n<LEVELS.length-1;
         const F=R.bank.plat||=[];if(!F.includes(S.n)){F.push(S.n);R.saveBank()}
-        if(S.two){this.star(p,5);const[a,b]=S.pl,w=a.stars===b.stars?null:a.stars>b.stars?a:b;S.over={win:true,next:more,title:w?`${R.esc(R.nm(w.t,w.i))} gagne !`:'Égalité !',text:`${R.esc(R.nm(a.t,a.i))} : ${a.stars} étoiles. ${R.esc(R.nm(b.t,b.i))} : ${b.stars} étoiles. Premier à la coupe : +5 pour ${R.esc(R.nm(p.t,p.i))}.`}}
-        else S.over={win:true,next:more,title:!more?'Tu as battu le Super Boss !':L.boss?'Boss battu !':'Niveau réussi !',text:`Étoiles : ${p.stars} sur ${L.S.length+(L.boss?5:0)}. Pièces des étoiles : ${p.stars}.`};
+        if(S.two){this.star(p,5);const[a,b]=S.pl,w=a.stars===b.stars?null:a.stars>b.stars?a:b;S.over={win:true,next:more,title:w?`${R.esc(R.nm(w.t,w.i))} gagne !`:'Égalité !',text:`${R.esc(R.nm(a.t,a.i))} : ${a.stars} étoiles. ${R.esc(R.nm(b.t,b.i))} : ${b.stars} étoiles. Premier à la coupe : +5 étoiles pour ${R.esc(R.nm(p.t,p.i))}.`}}
+        else S.over={win:true,next:more,title:!more?'Tu as battu le Super Boss !':L.boss?'Boss battu !':'Niveau réussi !',text:`Étoiles : ${p.stars} sur ${L.S.length+(L.boss?5:0)}. Pièces des étoiles : ${p.stars*10}.`};
       }
     });
     for(const p of S.P){p.l-=dt;p.y-=30*dt}S.P=S.P.filter(p=>p.l>0);
