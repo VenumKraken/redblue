@@ -7,12 +7,13 @@ const SHOP={
   casier:['Mon casier',[]],
   passe:['Passe de combat',[]],
   cadeau:['Calendrier',[]],
-  semaine:['Skins de la semaine',[]],
+  semaine:['Skins et armes limités',[]],
   coffre:['Coffres et pack',[]],
   echange:['Doubles',[]],
   favori:['Favoris',[]],
   arme:['Armes',[['double','Double jet',30],['eventail','Éventail',35],['arroseur','Arroseur',40],['rebond','Lance-balles',45],['sniper','Sniper de peinture',60],['fusee','Fusée de peinture',80],
     ['sarbacane','Sarbacane',30],['bulles','Lance-bulles',35],['etoiles','Lance-étoiles',45],['confettis','Canon à confettis',45],['abeilles','Lance-abeilles',60],['trident','Triple trident',55],['flipper','Super flipper',60],['laser','Rayon arc-en-ciel',70],['souffle','Souffle de dragon',70],['pasteque','Lance-pastèque',80],['artifice','Feu d\'artifice',90],['tornado','Tornade magique',100],
+    ['popcorn','Lance-popcorn',40],['crayons','Lance-crayons',50],['jeteau','Super jet d\'eau',65],['bowling','Boule de bowling',75],['gateau','Lance-gâteau',85],['neige','Canon à neige',95],
     ['glacons','Lance-glaçons',0,'passe'],['guitare','Guitare électrique',0,'passe'],['pizza','Lance-pizza',0,'passe'],['royal','Canon royal',0,'passe'],['comete','Lance-comètes',0,'passe'],['foudre','Canon foudre',0,'passe']]],
   tenue:['Tenues',[]],
   perso:['Personnages',[['krakenroi','Kraken',500],['krakenor','Roi Kraken doré',1000],['ninja','Ninja',10],['chat','Chat',10],['robot','Robot',15],['alien','Alien',15],['panda','Panda',20],['dragon','Dragon',30],
@@ -163,6 +164,25 @@ R.ARMES={
   royal:{n:'Canon royal',slot:1,ammo:4,load:2.3,gap:.7,dmg:78,v:470,l:.95,rad:95,d:'Le canon des champions',p:[['M-20 -8h32v17h-32z','#ffcf33'],['M-14 9h9v7h-9z','#7a2fd0'],['M-12 -8v-9l4 4l4 -5l4 5l4 -4v9z','#fff3b0'],['M-16 -2h22v5h-22z','#7a2fd0'],['M12 -11h8v23h-8z','T']]},
   comete:{n:'Lance-comètes',slot:0,ammo:8,load:1.7,gap:.42,dmg:36,v:430,l:1.2,home:1,sz:8,d:'Des comètes qui suivent l\'adversaire',p:[['M-20 -5h28v11h-28zM-17 6h8v10h-8z','#2b1a78'],['M-20 -13l14 2l-10 3zM-8 -16l14 3l-11 3z','#ff8a1f'],['M-6 -11a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z','#ffd21f'],['M8 -8h5v17h-5z','#ffcf33'],['M13 -5h7v11h-7z','T']]},
   foudre:{n:'Canon foudre',slot:1,ammo:5,load:2.3,gap:.5,dmg:36,v:880,l:.85,side:[-7,7],sz:6,d:'2 éclairs ultra rapides',p:[['M-20 -8h30v16h-30zM-15 8h8v8h-8z','#1c1330'],['M-6 -15l9 0l-4 8h6l-13 16l3 -11h-6z','#ffd21f'],['M10 -11h5v22h-5z','#ffcf33'],['M15 -8h6v6h-6zM15 2h6v6h-6z','T']]},
+  // les armes limitées RedBlue : lim = réservées au joueur, les robots ne les ont pas ; voir LIM pour les semaines
+  rbblaster:{lim:1,n:'Blaster RedBlue',slot:0,ammo:12,load:1.4,gap:.3,dmg:22,v:560,l:.85,side:[-8,8],d:'2 tirs rapides à la fois',p:[['M-20 -9h32v8h-32z','#e0232e'],['M-20 1h32v8h-32z','#1558e6'],['M-16 9h9v9h-9z','#1c1330'],['M-15 -14h14v5h-14z','#ffd21f'],['M-8 -4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z','#fff'],['M12 -10h7v9h-7zM12 1h7v9h-7z','#ffd21f']]},
+  rbcanon:{lim:1,n:'Méga canon RedBlue',slot:1,ammo:4,load:2.2,gap:.75,dmg:85,v:480,l:.95,rad:110,d:'Une énorme explosion',p:[['M-22 -11h18v11h-18z','#e0232e'],['M-22 0h18v11h-18z','#1558e6'],['M-4 -11h16v11h-16z','#1558e6'],['M-4 0h16v11h-16z','#e0232e'],['M-7 -13h5v26h-5z','#ffd21f'],['M-17 11h9v8h-9z','#1c1330'],['M12 -15h9v30h-9z','#ffd21f'],['M-15 -4h6v8h-6z','#fff']]},
+  rbarc:{lim:1,n:'Arc RedBlue',slot:0,ammo:9,load:1.5,gap:.42,dmg:60,v:780,l:.95,sz:6,d:'Des flèches rapides et très fortes',p:[['M-3 -19q17 5 17 19h-6q0 -10 -13 -14z','#e0232e'],['M-3 19q17 -5 17 -19h-6q0 10 -13 14z','#1558e6'],['M-6 -18h2.500v36h-2.500z','#fff'],['M-20 -1.500h34v3h-34z','#8a5a30'],['M-22 -5h7l3 5l-3 5h-7l3 -5z','#ffd21f'],['M13 -5l9 5l-9 5z','#ffd21f']]},
+  rbfusee:{lim:1,n:'Double fusée RedBlue',slot:1,ammo:3,load:2.7,gap:.9,dmg:48,v:320,l:2.1,side:[-13,13],home:1,rad:75,d:'2 fusées qui suivent l\'adversaire',p:[['M-20 -13h28v11h-28z','#e0232e'],['M-20 2h28v11h-28z','#1558e6'],['M-20 -15h5v30h-5z','#ffd21f'],['M-9 -15h5v30h-5z','#1c1330'],['M-14 13h8v6h-8z','#1c1330'],['M8 -13h5q7 5.500 0 11h-5z','#fff'],['M8 2h5q7 5.500 0 11h-5z','#fff']]},
+  rbeclair:{lim:1,n:'Éclairs RedBlue',slot:0,ammo:8,load:1.6,gap:.42,dmg:26,v:450,l:1.3,fan:[-.13,0,.13],home:1,sz:7,d:'3 éclairs qui suivent l\'adversaire',p:[['M-20 -7h26v7h-26z','#e0232e'],['M-20 0h26v7h-26z','#1558e6'],['M-16 7h8v10h-8z','#1c1330'],['M-3 -17h10l-5 9h7l-15 18l4 -12h-7z','#ffd21f'],['M6 -9h5v18h-5z','#fff'],['M11 -6l10 3l-6 3l6 3l-10 3z','#ffd21f']]},
+  rblaser:{lim:1,n:'Super laser RedBlue',slot:1,ammo:9,load:2.2,gap:.32,dmg:27,v:900,l:.9,side:[-7,7],sz:6,d:'2 rayons ultra rapides',p:[['M-22 -8h20v16h-20z','#f3f5fb'],['M-18 -4h8v8h-8z','#ffd21f'],['M-2 -9h17v8h-17z','#e0232e'],['M-2 1h17v8h-17z','#1558e6'],['M-16 8h8v9h-8z','#1c1330'],['M-4 -11h5v22h-5z','#1c1330'],['M15 -8h6v6h-6zM15 2h6v6h-6z','#5df2ff']]},
+  rbboomerang:{lim:1,n:'Boomerang RedBlue',slot:0,ammo:8,load:1.5,gap:.38,dmg:46,v:560,l:1.9,bo:5,sz:9,d:'Rebondit 5 fois',p:[['M-14 -17q8 -3 13 2l18 15h-13l-11 -8q-4 -3 -7 -1z','#e0232e'],['M-14 17q8 3 13 -2l18 -15h-13l-11 8q-4 3 -7 1z','#1558e6'],['M-15 -18l6 -1l2 8l-7 1zM-15 18l6 1l2 -8l-7 -1z','#ffd21f'],['M7 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z','#fff']]},
+  rbsniper:{lim:1,n:'Sniper RedBlue',slot:1,ammo:4,load:2.4,gap:.9,dmg:95,v:950,l:1,sz:6,d:'Le tir le plus fort, de très loin',p:[['M-24 -2h14v10h-9v6h-5z','#1558e6'],['M-10 -2h20v7h-20z','#e0232e'],['M10 -1h9v5h-9z','#1c1330'],['M-9 -13h16v8h-16z','#ffd21f'],['M5 -13h4v8h-4z','#5df2ff'],['M-6 5h7v9h-7z','#1c1330'],['M19 -4h5v11h-5z','#ffd21f']]},
+  rbetoile:{lim:1,n:'Étoiles RedBlue',slot:0,ammo:6,load:1.7,gap:.48,dmg:21,v:500,l:.75,fan:[-.24,-.12,0,.12,.24],sz:7,d:'5 étoiles à la fois',p:[['M-22 -6h18v7h-18z','#e0232e'],['M-22 1h18v7h-18z','#1558e6'],['M-19 8h8v9h-8z','#1c1330'],['M6 -17l4.500 10.500l11.500 1l-8.700 7.500l2.700 11.200l-10 -6l-10 6l2.700 -11.200l-8.700 -7.500l11.500 -1z','#ffd21f'],['M2 -2a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z','#fff']]},
+  rbtornade:{lim:1,n:'Tornade RedBlue',slot:1,ammo:4,load:2.6,gap:.8,dmg:72,v:310,l:2.4,home:1,bo:3,rad:75,d:'Suit, rebondit et explose',p:[['M-22 -5h30v11h-30z','#1c1330'],['M-4 -16h25v7h-25z','#e0232e'],['M-1 -9h19v6h-19z','#1558e6'],['M3 -3h13v6h-13z','#e0232e'],['M6 3h9v6h-9z','#1558e6'],['M8 9h5v7h-5z','#ffd21f'],['M-17 6h8v10h-8z','#ffd21f']]},
+  rbbulles:{lim:1,n:'Bulles RedBlue',slot:0,ammo:22,load:1.7,gap:.15,dmg:20,v:320,l:1.5,spr:.16,sz:12,d:'Une pluie de grosses bulles',p:[['M-22 -6h22v7h-22z','#1558e6'],['M-22 1h22v7h-22z','#e0232e'],['M-18 8h8v9h-8z','#1c1330'],['M0 -4h6v9h-6z','#ffd21f'],['M6 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z','#5df2ff'],['M-14 -13a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z','#e0232e'],['M0 -14a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z','#1558e6'],['M9 -4h4v3h-4z','#fff']]},
+  rbdragon:{lim:1,n:'Dragon RedBlue',slot:1,ammo:44,load:2.5,gap:.07,dmg:15,v:430,l:.52,spr:.22,sz:10,d:'Un énorme nuage de peinture',p:[['M-22 -5h16v13h-16z','#1558e6'],['M-8 -11h15l14 6h-13l7 5h-23z','#e0232e'],['M-8 0h22l6 8h-28z','#1558e6'],['M-7 -11l-2 -8l8 6zM2 -11l1 -8l6 9z','#ffd21f'],['M-17 8h8v9h-8z','#1c1330'],['M0 -8h5v4h-5z','#fff'],['M9 -4l2 4l2 -4zM14 0l2 -4l2 4z','#fff']]},
+  popcorn:{n:'Lance-popcorn',slot:0,ammo:16,load:1.7,gap:.18,dmg:21,v:430,l:.7,spr:.2,sz:8,d:'Des popcorns partout',p:[['M-20 -7h24l-3 17h-18z','#fff'],['M-16 -7h4l1 17h-3zM-8 -7h4v17h-4zM0 -7h4l-3 17h-3z','#e0232e'],['M-20 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM-12 -13a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM-4 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z','#ffe9a0'],['M2 -3h11v8h-11z','#ffb52e'],['M13 -6h7v14h-7z','T']]},
+  crayons:{n:'Lance-crayons',slot:0,ammo:9,load:1.5,gap:.4,dmg:23,v:640,l:.85,side:[-9,9],sz:5,d:'2 crayons à la fois',p:[['M-20 -10h24v8h-24z','#ffd21f'],['M-20 3h24v8h-24z','#39c46b'],['M-20 -10h5v8h-5zM-20 3h5v8h-5z','#ff7cc4'],['M4 -10l8 4l-8 4zM4 3l8 4l-8 4z','#f3d3a5'],['M12 -9h7v19h-7z','T'],['M-12 -13h6v27h-6z','#6b3a00']]},
+  jeteau:{n:'Super jet d\'eau',slot:0,ammo:30,load:1.9,gap:.09,dmg:13,v:560,l:.75,spr:.07,sz:6,d:'Un jet rapide et précis',p:[['M-20 -3h30v10h-30z','#12d6b0'],['M-14 -14h18v11h-18z','#39c0ff'],['M-11 -11h5v5h-5z','#fff'],['M-15 7h8v10h-8z','#0b7f86'],['M10 -1h5v6h-5z','#ffd21f'],['M15 -4h6v12h-6z','T']]},
+  bowling:{n:'Boule de bowling',slot:1,ammo:4,load:2.2,gap:.75,dmg:68,v:380,l:2.4,bo:5,sz:14,d:'Une grosse boule qui rebondit',p:[['M-22 -6h18v13h-18z','#b0652f'],['M-17 7h8v9h-8z','#6b3a00'],['M-6 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z','#4a2fa8'],['M2 -5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM8 -6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM6 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z','#fff'],['M-9 -9h5v19h-5z','T']]},
+  gateau:{n:'Lance-gâteau',slot:1,ammo:3,load:2.5,gap:.95,dmg:72,v:370,l:1.05,rad:105,d:'Splash ! De la crème partout',p:[['M-20 0h28v12h-28z','#d98a3d'],['M-20 -7h28v8h-28z','#ff9fd0'],['M-20 3h28v3h-28z','#fff'],['M-9 -15h4v8h-4z','#39d3ff'],['M-7 -20q4 4 0 6q-4 -2 0 -6z','#ffd21f'],['M-16 12h7v6h-7z','#8a5200'],['M8 -9h8v22h-8z','T']]},
+  neige:{n:'Canon à neige',slot:1,ammo:5,load:2.4,gap:.65,dmg:30,v:450,l:.9,fan:[-.16,0,.16],rad:45,sz:10,d:'3 boules de neige qui éclatent',p:[['M-22 -8h26v17h-26z','#8fd3ff'],['M-17 -8h4v17h-4zM-7 -8h4v17h-4z','#fff'],['M-18 9h8v8h-8z','#3b78b8'],['M4 -11h8v23h-8z','T'],['M12 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z','#fff']]},
   fusee:{n:'Fusée de peinture',slot:1,ammo:2,load:3,gap:.9,dmg:75,v:300,l:2.2,rad:90,home:1,d:'Suit l\'adversaire et explose',p:[['M-20 -8h28v16h-28z','#4a3d70'],['M-20 -11h5v22h-5z','#ffd21f'],['M-8 8h7v8h-7z','#2b2146'],['M8 -7h6q8 7 0 14h-6z','T'],['M2 -11h4v22h-4z','#ffd21f']]}
 };
 // niveaux 1 à 10 : par niveau, +6 % de dégâts, -4 % de temps de recharge et un peu plus de tirs
@@ -218,6 +238,7 @@ function refund(ref){
 const eq=()=>{const j=B.looks.jeu||={};return[j.arme0||'pistolet',j.arme1||'canon']},mineA=id=>BASE.some(x=>x[0]===id)||B.owned.includes('arme-'+id);
 function takeArm(id){
   const[n,p,ch]=item('arme',id).slice(1),e=eq(),at=e.indexOf(id);if(ch==='passe'&&!mineA(id)){note=`${n} : ${ou('arme',id)}.`;return}
+  if(ch==='semaine'&&!dispo(id)&&!mineA(id)){note=`${n} : cette arme limitée n'est pas en vente cette semaine.`;return}
   if(!mineA(id)){
     if(B.coins<p){note=`Il te manque ${p-B.coins} pièces pour : ${n}. Gagne des parties !`;R.tone([[200,0,.2]],'sawtooth');return}
     achat('arme-'+id,p);B.coins-=p;B.owned.push('arme-'+id);note=`${n} : achetée ! Elle est dans tes armes. Touche-la encore pour l'emporter.`;R.tone([[660,0,.1],[880,.1,.1],[1100,.2,.25]],'triangle');
@@ -318,7 +339,7 @@ for(const s of R.SAISONS)for(let{k,id,nom,base,a,plus}of s.neuf){
 }
 // Les robots tirent 2 armes au hasard (une légère, une lourde) ; rythme et dégâts sont ajustés pour qu'aucune ne soit trop forte pour eux.
 R.botArmes=()=>{
-  const L=Object.values(R.ARMES),au=q=>{const l=L.filter(a=>a.slot===q);return l[Math.random()*l.length|0]},loin=a=>a.v*a.l>=290;let p;do p=[au(0),au(1)];while(!p.some(loin));
+  const L=Object.values(R.ARMES).filter(a=>!a.lim),au=q=>{const l=L.filter(a=>a.slot===q);return l[Math.random()*l.length|0]},loin=a=>a.v*a.l>=290;let p;do p=[au(0),au(1)];while(!p.some(loin));
   return p.map(a=>{const n=(a.fan||[0]).length*(a.side||[0]).length,k=Math.max(.55,Math.min(1.1,121/(a.dmg*n/a.gap)));return{...a,dmg:Math.max(4,Math.round(a.dmg*k)),bgap:Math.max(.35,Math.min(2.4,a.gap/.28))}})};
 const XP=50,isBox=q=>lot(q)?.[0]==='coffre',left=()=>XP*(PASS.par*(tier()+1)-pas().st);
 // Premium : récompenses en plus, rangées par niveau. Dans B.pass.got, un nombre = passe normal, 'p12' = Premium niveau 12
@@ -326,7 +347,7 @@ const ALL=[...R.SAISONS[0].lots.keys(),...Object.keys(R.SAISONS[0].prem).map(n=>
 const pas=()=>{const p=B.pass||={s:R.saisonNum()};p.st||=0;p.got||=[];p.s??=0;return p},maxi=()=>pas().prem?PLONG:PASS.lots.length,tier=()=>Math.min(maxi(),Math.floor(pas().st/PASS.par));
 const OU=R.SAISONS.map(s=>{const m={};s.lots.forEach((l,q)=>{if(l[0])m[l.join()]=q});for(const[v,l]of Object.entries(s.prem))if(l[0])m[l.join()]='p'+v;return m}),ouQ=(k,id)=>OU[pas().s%OU.length][k+','+id],autre=(k,id)=>R.SAISONS.find(s=>[...s.lots,...Object.values(s.prem)].some(l=>l[0]===k&&l[1]===id))?.n;
 const palier=(k,id)=>{const q=ouQ(k,id);return q===undefined?`Saison ${autre(k,id)}`:(isP(q)?'Premium':'Passe')+', niveau '+niv(q)},ou=(k,id)=>{const q=ouQ(k,id);return q===undefined?`dans le passe de la saison ${autre(k,id)}, pas en ce moment`:`au niveau ${niv(q)} du Passe ${isP(q)?'Premium':'de combat'}`};
-const visible=(k,x)=>x[3]!=='passe'||(k==='arme'?mineA(x[0]):B.owned.includes(own_(k,x[0])))||x[3]==='passe'&&ouQ(k,x[0])!==undefined;
+const visible=(k,x)=>x[3]==='semaine'?dispo(x[0])||(k==='arme'?mineA(x[0]):B.owned.includes(x[0])):x[3]!=='passe'||(k==='arme'?mineA(x[0]):B.owned.includes(own_(k,x[0])))||x[3]==='passe'&&ouQ(k,x[0])!==undefined;
 const ready=()=>ALL.filter(q=>(isP(q)?pas().prem:pas().own)&&niv(q)<=tier()&&!pas().got.includes(q)),premP=()=>pas().own?PASS.plus-PASS.prix:PASS.plus;
 const PLONG=Math.max(...Object.keys(R.SAISONS[0].prem)),PAR=25; // dernier niveau Premium ; niveaux affichés par page
 let page=null; // null : la page où se trouve le joueur
@@ -403,7 +424,10 @@ const SPE=[['Neige',['bonhomme','Bonhomme de neige'],['chatneige','Chat des neig
   ['Jungle',['tigre','Tigre'],['grenouillebleue','Grenouille bleue'],['lionblanc','Lion blanc']]];
 for(const[,...L]of SPE)L.forEach(([id,n],q)=>SHOP.perso[1].push([id,n,q?250:500,'semaine']));
 const jour=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)},semaine=()=>Math.floor((jour()+3)/7)-2973; // 0 = semaine du 21 décembre 2026
-const theme=()=>SPE[(semaine()%SPE.length+SPE.length)%SPE.length],dispo=id=>theme().slice(1).some(x=>x[0]===id);
+const theme=()=>SPE[(semaine()%SPE.length+SPE.length)%SPE.length],dispo=id=>theme().slice(1).some(x=>x[0]===id)||armes7().includes(id);
+// Les armes limitées RedBlue : 4 par semaine, légère (400 pièces) puis lourde (600), deux fois, puis on recommence
+const LIM=[['rbeclair','rblaser','rbbulles','rbdragon'],['rbblaster','rbcanon','rbboomerang','rbsniper'],['rbarc','rbfusee','rbetoile','rbtornade']],armes7=()=>LIM[(semaine()%LIM.length+LIM.length)%LIM.length];
+for(const L of LIM)L.forEach((id,q)=>SHOP.arme[1].push([id,R.ARMES[id].n,q%2?600:400,'semaine']));
 // ---------- le calendrier : un cadeau par jour ----------
 // Un jour manqué n'est pas perdu : son cadeau attend jusqu'à la fin du mois. Les jours d'avant la première visite ne comptent pas.
 const CADO=[100,'obj',50,'obj',75,'obj'],moisNb=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),moisK=d=>d.getFullYear()+'-'+(d.getMonth()+1);
@@ -451,8 +475,9 @@ const showCasier=(t,i,l)=>{
 };
 const showSem=(t,i,l)=>{
   const j=7-(jour()+3)%7,all=SHOP.perso[1];
-  return`<div class="pz sem"><div><h2>Semaine ${theme()[0]}</h2><p>3 skins limités, en vente seulement cette semaine. Chacun a un pouvoir au Battle Royale.</p><p>Quand tu en achètes un, il reste pour toujours dans ton casier. Lundi, 3 autres skins arrivent : surprise !</p></div><span class="tm">${j>1?`Encore ${j} jours`:'Dernier jour !'}</span></div>`
-  +theme().slice(1).map(([id])=>card('perso',all.find(x=>x[0]===id),t,i,l)).join('');
+  return`<div class="pz sem"><div><h2>Semaine ${theme()[0]}</h2><p>3 skins et 4 armes RedBlue, en vente seulement cette semaine.</p><p>Ce que tu achètes reste pour toujours dans ton casier. Lundi, d'autres skins et d'autres armes arrivent : surprise !</p></div><span class="tm">${j>1?`Encore ${j} jours`:'Dernier jour !'}</span></div>`
+  +'<h2 class="sec">Armes limitées RedBlue</h2>'+armes7().map(id=>card('arme',item('arme',id),t,i,l)).join('')
+  +'<h2 class="sec">Skins limités</h2>'+theme().slice(1).map(([id])=>card('perso',all.find(x=>x[0]===id),t,i,l)).join('');
 };
 let cat='perso',note='';
 // clé d'achat : les karts, ballons et armes ont un préfixe, car « or » ou « flammes » existent dans plusieurs rayons
@@ -478,7 +503,7 @@ function show(){saison();
     return`<button data-p="${p}" class="${B.coins<p?'poor':''}">${chestSvg(p)}<b>${CHEST[p].n}</b><p>${CHEST[p].d||'9 cartes à retourner : 1 personnage mythique, 1 esprit, 3 armes et 4 autres objets'}. ${left?`Encore ${left} personnage${left>1?'s':''} à trouver ici.`:'Tu as tous ses personnages : le prochain sera un double.'} Chaque autre objet : 1 chance sur 2 d'être un double.</p><p><b class="ces">${SHOP.esprit[1].every(x=>B.owned.includes('esprit-'+x[0]))?'Tu as déjà tous les esprits !':p===200?'1 esprit garanti':`Esprit : ${R.chanceEsp(p)} % de chance`}</b></p><span><i class="coin"></i>${p}</span></button>`}).join('');
   else if(cat==='arme'){
     const L=[...BASE,...SHOP.arme[1]],have=L.filter(x=>mineA(x[0])),buy=L.filter(x=>!mineA(x[0])&&visible('arme',x)),row=(h,L)=>L.length?`<h2 class="sec">${h}</h2>`+L.map(x=>card('arme',x,t,i,l)).join(''):'';
-    $('sgrid').innerHTML=kit()+row('Mes armes',have)+row('À acheter',buy);
+    $('sgrid').innerHTML=kit()+row('Mes armes',have)+row('Armes limitées RedBlue : cette semaine seulement',buy.filter(x=>x[3]==='semaine'))+row('À acheter',buy.filter(x=>x[3]!=='semaine'));
   }
   else if(cat==='tenue')$('sgrid').innerHTML=Object.keys(R.TENUES).map(suit).join('');
   else if(cat==='favori'){
@@ -491,7 +516,7 @@ function show(){saison();
       +R.SAISONS.map((s,n)=>bloc(`Saison ${n+1} : ${s.n}`,par([...s.lots,...Object.values(s.prem)]
         .filter(l=>l[0]==='perso').map(l=>l[1]).filter(d=>n===pas().s%R.SAISONS.length||B.owned.includes(d))))).join('');
   }else $('sgrid').innerHTML=SHOP[cat][1].filter(x=>visible(cat,x)).map(x=>card(cat,x,t,i,l)).join('');
-  $('snote').textContent=note||(cat==='passe'&&pas().msg)||(cat==='casier'?'Tout ce que tu as gagné ou acheté est ici.':cat==='cadeau'?'Touche le cadeau du jour pour l\'ouvrir.':cat==='parachute'?'Ton parachute est au Battle Royale, quand tu sautes du bus.':cat==='esprit'?`Esprits trouvés : ${B.owned.filter(x=>x.startsWith('esprit-')).length} sur ${SHOP.esprit[1].length}. ${B.owned.some(x=>x.startsWith('esprit-'))?'Gagne des parties avec ton esprit : il monte de niveau !':'Trouve-les dans les coffres !'}`:cat==='perso'?'Plus un skin est rare, plus ses attaques font de dégâts !':cat==='semaine'?'De nouveaux skins arrivent chaque lundi.':cat==='passe'?'Joue, gagne de l\'XP et monte jusqu\'au niveau 100, ou 200 avec le Premium.':cat==='tenue'?'Les tenues complètes des autres personnages. Tu ne paies que les objets qui te manquent.':cat==='favori'?'Tes objets préférés. Touche le cœur pour en enlever un.':cat==='arme'?'Choisis les 2 armes que tu emportes à la guerre, et améliore-les jusqu\'au niveau 10.':cat==='echange'?'Échange tes doubles contre un personnage que tu n\'as pas, ou vends-les pour des pièces.':cat==='coffre'?'Achète un coffre ou le Méga pack avec tes pièces et découvre ce qu\'il y a dedans !':'Touche un objet pour l\'acheter ou le mettre.');
+  $('snote').textContent=note||(cat==='passe'&&pas().msg)||(cat==='casier'?'Tout ce que tu as gagné ou acheté est ici.':cat==='cadeau'?'Touche le cadeau du jour pour l\'ouvrir.':cat==='parachute'?'Ton parachute est au Battle Royale, quand tu sautes du bus.':cat==='esprit'?`Esprits trouvés : ${B.owned.filter(x=>x.startsWith('esprit-')).length} sur ${SHOP.esprit[1].length}. ${B.owned.some(x=>x.startsWith('esprit-'))?'Gagne des parties avec ton esprit : il monte de niveau !':'Trouve-les dans les coffres !'}`:cat==='perso'?'Plus un skin est rare, plus ses attaques font de dégâts !':cat==='semaine'?'De nouveaux skins et de nouvelles armes arrivent chaque lundi.':cat==='passe'?'Joue, gagne de l\'XP et monte jusqu\'au niveau 100, ou 200 avec le Premium.':cat==='tenue'?'Les tenues complètes des autres personnages. Tu ne paies que les objets qui te manquent.':cat==='favori'?'Tes objets préférés. Touche le cœur pour en enlever un.':cat==='arme'?'Choisis les 2 armes que tu emportes à la guerre, et améliore-les jusqu\'au niveau 10.':cat==='echange'?'Échange tes doubles contre un personnage que tu n\'as pas, ou vends-les pour des pièces.':cat==='coffre'?'Achète un coffre ou le Méga pack avec tes pièces et découvre ce qu\'il y a dedans !':'Touche un objet pour l\'acheter ou le mettre.');
 }
 $('shop').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(!d.x)armed='';if(!d.r)askR='';if(d.g!=='buy'&&d.g!=='plus')askP='';if(d.v!=='*')askV=false;
