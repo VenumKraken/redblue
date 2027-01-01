@@ -10,6 +10,9 @@ const CLE={echecs:'rvb_cup',foot:'rvb_cupf'},lit=k=>{try{const c=JSON.parse(loca
 let mode='echecs',C=lit(mode);const foot=()=>mode==='foot';
 const save=()=>{try{C?localStorage.setItem(CLE[mode],JSON.stringify(C)):localStorage.removeItem(CLE[mode])}catch(e){}};
 function choisis(k){if(mode===k)return;if(C?.encore){delete C.encore;save()}jeton++;pense=false;sur=false;res='';P=null;mode=k;C=lit(k);vuTab=true}
+// Turbo Foot : la taille des équipes, choisie avant le tournoi ou avant chaque match
+let NB='2';try{NB=localStorage.getItem('rvb_cupn')||NB}catch(e){}if(!/^[1-5]$/.test(NB))NB='2';
+const choixN=()=>`<label>Équipes<select id="cupn">${[1,2,3,4,5].map(n=>`<option value="${n}"${NB==n?' selected':''}>${n} contre ${n}</option>`).join('')}</select></label>`;
 // niveau des robots du foot à chaque tour
 const NIVF={facile:['facile','facile','normal'],normal:['facile','normal','difficile'],difficile:['normal','difficile','difficile']};
 // « me » = toi, « rv » = le numéro 1 d'en face : le tableau reste juste même si tu changes de clan
@@ -105,8 +108,8 @@ const cup=R.cup={
 };
 function tableau(){
   const el=$('cupb'),onglets=`<div class="ctab" role="group" aria-label="Choisir le tournoi">${[['echecs','Échecs'],['foot','Turbo Foot']].map(([k,n])=>`<button data-tour="${k}" aria-pressed="${k===mode}">${n}</button>`).join('')}</div>`;
-  if(!C&&foot()){el.innerHTML=onglets+`<div class="cupin"><div><h2>Le tournoi de Turbo Foot</h2><p>Le foot en voiture : roule, saute et vole avec le turbo pour envoyer le ballon géant dans le but !</p><div class="eap">${[0,1,2,3,4].map(i=>`<span>${R.sprite(R.me(),i,1)}</span>`).join('')}</div><ul><li><b>8 équipes</b>, chacune avec son capitaine. Tu conduis la tienne : gagne <b>3 matchs</b> pour soulever la coupe !</li><li><b>Quart de finale</b>, <b>demi-finale</b>, <b>finale</b> : des matchs de 2 minutes, à 2 contre 2, de plus en plus durs.</li><li>Chaque but de ton équipe rapporte <b>50 pièces</b>, en plus du prix.</li><li>Égalité ? C'est le <b>but en or</b>.</li></ul><div class="cte"><button class="go" data-cup="libre">S'entraîner (jeu libre)</button><button class="alt" data-cup="regles">Comment jouer</button></div></div>
-    <div class="go2"><label>Difficulté<select id="cuplv">${Object.entries(LVL).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label><div id="cuppz"></div><button class="go" data-cup="new">Commencer</button></div></div>`}
+  if(!C&&foot()){el.innerHTML=onglets+`<div class="cupin"><div><h2>Le tournoi de Turbo Foot</h2><p>Le foot en voiture : roule, saute et vole avec le turbo pour envoyer le ballon géant dans le but !</p><div class="eap">${[0,1,2,3,4].map(i=>`<span>${R.sprite(R.me(),i,1)}</span>`).join('')}</div><ul><li><b>8 équipes</b>, chacune avec son capitaine. Tu conduis la tienne : gagne <b>3 matchs</b> pour soulever la coupe !</li><li><b>Quart de finale</b>, <b>demi-finale</b>, <b>finale</b> : des matchs de 2 minutes, de plus en plus durs.</li><li>Choisis la <b>taille des équipes</b> : de 1 contre 1 à 5 contre 5. Tu peux changer avant chaque match.</li><li>Chaque but de ton équipe rapporte <b>50 pièces</b>, en plus du prix.</li><li>Égalité ? C'est le <b>but en or</b>.</li></ul><div class="cte"><button class="go" data-cup="libre">S'entraîner (jeu libre)</button><button class="alt" data-cup="regles">Comment jouer</button></div></div>
+    <div class="go2">${choixN()}<label>Difficulté<select id="cuplv">${Object.entries(LVL).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label><div id="cuppz"></div><button class="go" data-cup="new">Commencer</button></div></div>`}
   else if(!C)el.innerHTML=onglets+`<div class="cupin"><div><h2>Le tournoi d'échecs</h2><div class="eap">${[1,2,3,6,5,4].map((p,i)=>`<span>${piece(p,i%2?1-R.me():R.me())}</span>`).join('')}</div><ul><li><b>8 joueurs</b>, rouges contre bleus. Gagne <b>3 matchs</b> pour devenir champion !</li><li><b>Quart de finale</b>, <b>demi-finale</b>, <b>finale</b> : les robots sont de plus en plus forts.</li><li>Chaque pièce que tu prends te rapporte de l'or : <b>1 point = 10 pièces</b>.</li><li>Tu ne sais pas jouer ? Le jeu te montre <b>où chaque pièce peut aller</b>.</li><li>Ton <b>esprit</b> te donne des conseils en plus.</li></ul><button class="alt" data-cup="regles">Comment jouer aux échecs</button></div>
     <div class="go2"><label>Difficulté<select id="cuplv">${Object.entries(LVL).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label><div id="cuppz"></div><button class="go" data-cup="new">Commencer</button></div></div>`;
   if(!C){let lv='facile';try{lv=localStorage.getItem('rvb_cuplv')||lv}catch(e){}if(!LVL[lv])lv='facile';$('cuplv').value=lv;prizes();return}
@@ -114,10 +117,10 @@ function tableau(){
   const arbre=`<div class="arb"><section><h3>Quarts</h3><ol>${[0,1,2,3].map(i=>duo(S[2*i],S[2*i+1],A[i])).join('')}</ol></section><section><h3>Demi-finales</h3><ol>${[0,1].map(i=>duo(A[2*i],A[2*i+1],B[i])).join('')}</ol></section><section><h3>Finale</h3><ol>${duo(B[0],B[1],ch)}</ol>${C.petite?`<h3>3e place</h3><ol>${duo('me',C.L2,C.pod?.[2])}</ol>`:''}</section></div>`;
   if(C.done){const n=C.place;el.innerHTML=onglets+`<div class="pod">${[1,0,2].map(q=>`<div class="p${q}">${face(C.pod[q])}<b>${nm(C.pod[q])}</b><div>${medal(q,54)}<span>${PLACE[q]}</span></div></div>`).join('')}</div>
     <h2 class="ver">${n<3?`${n?'Bravo !':foot()?'Champion de Turbo Foot !':'Champion d\'échecs !'} Tu finis ${PLACE[n]} et tu gagnes ${C.won} pièces`:n===3?'Tu finis 4e, si près du podium ! Retente ta chance !':'Éliminé en quart de finale. Retente ta chance !'}</h2><div class="btns"><button class="go" data-cup="again">Nouveau tournoi</button></div>`+arbre;return}
-  const r=rival();el.innerHTML=onglets+`<div class="cupin">${arbre}<div class="go2"><h2>${tour()}</h2><div class="evs">${face('me')}<b>contre</b>${face(r)}</div><p>${foot()?'L\'équipe de':'Ton adversaire :'} <b>${nm(r)}</b>. Difficulté : ${LVL[C.level]}.</p><p>Prix du podium : ${PRIZE[C.level].join(', ')} pièces.</p><button class="go" data-cup="play">${C.g?'Reprendre le match':'Jouer le match'}</button>${foot()?'<button class="alt" data-cup="libre">S\'entraîner (jeu libre)</button>':''}<button class="alt" data-cup="quit">${sur?'Sûr ? Touche encore':'Abandonner le tournoi'}</button></div></div>`;
+  const r=rival();el.innerHTML=onglets+`<div class="cupin">${arbre}<div class="go2"><h2>${tour()}</h2><div class="evs">${face('me')}<b>contre</b>${face(r)}</div><p>${foot()?'L\'équipe de':'Ton adversaire :'} <b>${nm(r)}</b>. Difficulté : ${LVL[C.level]}.</p><p>Prix du podium : ${PRIZE[C.level].join(', ')} pièces.</p>${foot()?choixN():''}<button class="go" data-cup="play">${C.g?'Reprendre le match':'Jouer le match'}</button>${foot()?'<button class="alt" data-cup="libre">S\'entraîner (jeu libre)</button>':''}<button class="alt" data-cup="quit">${sur?'Sûr ? Touche encore':'Abandonner le tournoi'}</button></div></div>`;
 }
 const prizes=()=>{const v=$('cuplv').value;$('cuppz').innerHTML=PRIZE[v].map((p,n)=>`<p>${medal(n,34)}<span>${PLACE[n]}</span><b><i class="coin"></i>${p}</b></p>`).join('');try{localStorage.setItem('rvb_cuplv',v)}catch(e){}};
-$('cup').addEventListener('change',e=>{if(e.target.id==='cuplv')prizes()});
+$('cup').addEventListener('change',e=>{if(e.target.id==='cuplv')prizes();if(e.target.id==='cupn'){NB=e.target.value;try{localStorage.setItem('rvb_cupn',NB)}catch(x){}}});
 $('cup').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.sq){touche(+b.dataset.sq);return}
@@ -128,7 +131,7 @@ $('cup').addEventListener('click',e=>{
   else if(d==='new'){ // mon clan contre l'autre : 4 joueurs de chaque côté
     const o=1-R.me(),mel=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),A=mel([1,2,3,4].map(i=>R.me()+''+i)).slice(0,3),B=mel(['rv',...[1,2,3,4].map(i=>o+''+i)]).slice(0,4);
     C={v:7,level:$('cuplv').value,round:0,S:['me',B[0],A[0],B[1],A[1],B[2],A[2],B[3]]};save();vuTab=true;cup.show();scrollTo(0,0)}
-  else if(d==='play'&&foot()){R.go('turbo',null,{players:'1',level:NIVF[C.level][C.round],time:'2',n:'2'});cup.live=true}
+  else if(d==='play'&&foot()){R.go('turbo',null,{players:'1',level:NIVF[C.level][C.round],time:'2',n:NB});cup.live=true}
   else if(d==='libre')R.go('turbo',null,{players:'libre'});
   else if(d==='play'){vuTab=false;if(!C.g)nouveau(C.round===1?1:0);cup.show();scrollTo(0,0)}
   else if(d==='tab'){vuTab=true;cup.show()}

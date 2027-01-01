@@ -40,7 +40,7 @@ function auto(c,u){
 const Y0=SOL-35; // hauteur du centre de la voiture posée au sol
 const G=R.games.turbo={
   title:'Turbo Foot',short:'Turbo Foot',pitch:'Le foot en voiture ! Roule, saute et vole avec le turbo pour envoyer le ballon géant dans le but.',action:'Sauter',second:'Turbo',cupOnly:true,secondKeys:['Digit0','Numpad0','KeyE','ShiftLeft'],state:null,
-  get fields(){return[{k:'players',label:'Joueurs',o:[['1','1 joueur + robots'],['2','2 joueurs (clavier)']]},{k:'level',label:'Difficulté',o:[['facile','Facile'],['normal','Normal'],['difficile','Difficile']]},{k:'n',label:'Équipes',o:[['2','2 contre 2'],['1','1 contre 1'],['3','3 contre 3']]},{k:'time',label:'Durée',o:[['2','2 minutes'],['3','3 minutes'],['5','5 minutes']]}]},
+  get fields(){return[{k:'players',label:'Joueurs',o:[['1','1 joueur + robots'],['2','2 joueurs (clavier)']]},{k:'level',label:'Difficulté',o:[['facile','Facile'],['normal','Normal'],['difficile','Difficile']]},{k:'n',label:'Équipes',o:[['2','2 contre 2'],['1','1 contre 1'],['3','3 contre 3'],['4','4 contre 4'],['5','5 contre 5']]},{k:'time',label:'Durée',o:[['2','2 minutes'],['3','3 minutes'],['5','5 minutes']]}]},
   help:[['Le but',['Pousse le ballon géant dans le but de l\'autre clan. Les Rouges attaquent vers la droite, les Bleus vers la gauche.','En cas d\'égalité, c\'est le <b>but en or</b> : le prochain but gagne !']],
     ['Les pièces',['Chaque but de ton équipe rapporte <b>50 pièces</b>.','Tu gagnes encore <b>5 pièces</b> si tu gagnes le match.']],
     ['Les touches',['Joueur 1 : <kbd>Q</kbd> <kbd>D</kbd> (ou <kbd>←</kbd> <kbd>→</kbd> quand tu joues seul) pour rouler, <kbd>Espace</kbd> pour sauter, <kbd>0</kbd> (ou <kbd>E</kbd>) pour le turbo','Joueur 2 : <kbd>←</kbd> <kbd>→</kbd> pour rouler, <kbd>Entrée</kbd> pour sauter, <kbd>Maj</kbd> de droite pour le turbo','Téléphone ou tablette : le rond à gauche pour rouler, les boutons « Sauter » et « Turbo »','Pause : <kbd>M</kbd>']],
@@ -53,7 +53,7 @@ const G=R.games.turbo={
   },
   save(){const S=this.state;return{score:S.score,time:S.time,gold:S.gold,won:S.won}},
   kickoff(){
-    const S=this.state;for(const u of S.U){u.x=MX-dir(u.t)*(300+u.i*150);u.y=Y0;u.vx=u.vy=u.a=u.saut=u.feu=u.bump=0;u.f=dir(u.t);u.sol=true;u.tb=Math.max(u.tb,60)}
+    const S=this.state;for(const u of S.U){u.x=MX-dir(u.t)*(300+u.i*(S.n>3?84:150));u.y=Y0;u.vx=u.vy=u.a=u.saut=u.feu=u.bump=0;u.f=dir(u.t);u.sol=true;u.tb=Math.max(u.tb,60)}
     if(S.libre)S.wait=.01;
     S.ball={x:MX,y:330,vx:(Math.random()-.5)*60,vy:0,spin:0,last:null};S.E.fill(0);S.wait=S.libre?.3:1.4;S.msg=null;S.after=false;
   },
