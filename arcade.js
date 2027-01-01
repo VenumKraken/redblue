@@ -51,7 +51,7 @@ function begin(saved){
   document.activeElement?.blur();
   if(saved)pauseCard();else{$('ov').hidden=true;G.focus?.(true)}
 }
-const pauseCard=()=>overlay('<h2>Pause</h2><button class="go" data-do="resume">Reprendre (M)</button><button class="alt" data-do="how">Comment jouer</button>'+(R.cup.live?'<button class="alt" data-do="cup">Quitter la manche</button>':'<button class="alt" data-do="setup">Changer les réglages</button>'));
+const pauseCard=()=>overlay('<h2>Pause</h2><button class="go" data-do="resume">Reprendre (M)</button><button class="alt" data-do="how">Comment jouer</button>'+(R.cup.live?'<button class="alt" data-do="cup">Quitter la manche</button>':G.cupOnly?'<button class="alt" data-do="cup">Retour à la compétition</button>':'<button class="alt" data-do="setup">Changer les réglages</button>'));
 let leaving=false; // carte « Quitter ? » ouverte
 function askQuit(){if(!running||leaving)return R.home();if(!paused)pause(true);leaving=true;overlay('<h2>Quitter la partie ?</h2><p>Appuie encore sur Z pour revenir au menu.</p><button class="go" data-do="resume">Continuer (M)</button><button class="alt" data-do="quit">Quitter (Z)</button>')}
 function pause(v=!paused){if(!running)return;leaving=false;paused=v;labels();if(v){pauseCard();G.focus?.(false)}else{$('ov').hidden=true;document.activeElement?.blur();G.focus?.(true)}}
@@ -61,7 +61,7 @@ function setup(){
   <div class="fields"><button class="go" data-do="go">Jouer</button><button class="alt" data-do="how">Comment jouer</button></div>`);
 }
 function end(o){const gain=o.win?R.award():'',live=R.cup.live,lg=R.log(id,{w:G.state.two?2:o.win?1:0,t:o.title,x:o.text,cup:live}),cl=live?R.cup.result(G.state):'',ps=R.passStars(o.win&&!G.state.two?2:1);R.tone(o.win?[[523,0,.2],[659,.18,.2],[784,.36,.5]]:[[300,0,.2],[220,.2,.4]],'triangle');
-  if(live){overlay(`<h2>${o.title}</h2><p>${o.text}</p>${cl}${gain}${ps}<button class="go" data-do="cup">Voir le classement</button>`);return}
+  if(live){overlay(`<h2>${o.title}</h2><p>${o.text}</p>${cl}${gain}${ps}<button class="go" data-do="cup">Voir le tournoi</button>`);return}
   overlay(`<h2>${o.title}</h2><p>${o.text}</p>${gain}${ps}${o.next?'<button class="go" data-do="next">'+(o.nextLabel||'Niveau suivant')+'</button>':''}<button class="${o.next?'alt':'go'}" data-do="go">Rejouer</button><button class="alt" data-do="setup">Changer les réglages</button>`)}
 R.openArcade=(name,saved,preset)=>{
   id=name;G=R.games[name];hud=['',''];
@@ -70,7 +70,7 @@ R.openArcade=(name,saved,preset)=>{
   for(const f of G.fields)if(!f.o.some(o=>o[0]===opt[f.k]))opt[f.k]=f.o[0][0];
   $('act').textContent=G.action;$('rel').hidden=!G.second;$('rel').textContent=G.second||'';
   if(preset){Object.assign(opt,preset);begin();return}
-  if(saved?.on){R.cup.live=!!saved.cup;opt=saved.opt;begin(saved.data)}else setup();
+  if(saved?.on){R.cup.live=!!saved.cup;opt=saved.opt;begin(saved.data)}else if(G.cupOnly){opt.players='libre';begin()}else setup(); // Turbo Foot : seulement en compétition, ou en jeu libre pour s'entraîner
 };
 R.closeArcade=()=>{running=false;G?.focus?.(false);G=null;keys.clear()};
 R.arcadeSnap=()=>G&&running?{on:true,opt,cup:R.cup.live,data:G.save()}:null;
@@ -78,7 +78,7 @@ R.arcade={get G(){return G},get running(){return running},get paused(){return pa
 R.touch=touch;
 
 $('ov').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){opt[k]=e.target.value;try{localStorage.setItem('rvb_'+id,JSON.stringify(opt))}catch(x){}G.init(opt)}});
-$('ov').addEventListener('click',e=>{const d=e.target.dataset.do;if(d==='go')begin();else if(d==='resume')pause(false);else if(d==='quit')R.home();else if(d==='cup')R.go('cup');else if(d==='setup')setup();else if(d==='how')R.how(G.short,G.help);else if(d==='next'){G.next(opt);begin()}});
+$('ov').addEventListener('click',e=>{const d=e.target.dataset.do;if(d==='go')begin();else if(d==='resume')pause(false);else if(d==='quit')R.home();else if(d==='cup'){if(G.cupOnly)R.coupe.choisis('foot');R.go('cup')}else if(d==='setup')setup();else if(d==='how')R.how(G.short,G.help);else if(d==='next'){G.next(opt);begin()}});
 $('apause').onclick=()=>pause();$('ahome').onclick=()=>R.home();
 $('asnd').onclick=()=>{R.toggleSound();labels()};
 $('afull').onclick=()=>R.full();

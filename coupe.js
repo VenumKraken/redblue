@@ -1,4 +1,4 @@
-// La Compétition : un tournoi d'échecs à 8 joueurs. Quart de finale, demi-finale, finale (ou match pour la 3e place).
+// La Compétition : deux tournois à 8 joueurs, les échecs et Turbo Foot (mode « foot »). Quart de finale, demi-finale, finale (ou match pour la 3e place).
 // Les échecs se jouent seulement ici. Les règles, le robot et les pièces sont dans echecs.js
 {
 const $=i=>document.getElementById(i),R=window.RVB,{Partie,reflechis,piece,PTS}=R.echecs;
@@ -6,8 +6,12 @@ const PRIZE={facile:[3000,2000,1000],normal:[4500,3000,1500],difficile:[6000,400
 // force du robot à chaque tour ; aide = [conseils, coups à annuler] par match
 const FORCE={facile:[{d:1,b:260,r:.3},{d:1,b:140,r:.12},{d:1,b:80,r:.05}],normal:[{d:1,b:80,r:.05},{d:2,b:90},{d:2,b:40}],difficile:[{d:2,b:40},{d:3,b:25},{d:4,b:5,ms:900}]},AIDE={facile:[3,3],normal:[1,1],difficile:[0,0]};
 const NOM=['','Le pion','Le cavalier','Le fou','La tour','La dame','Le roi'],EXPL=['','avance tout droit, et prend en diagonale','saute en L, même par-dessus les autres','va en diagonale, aussi loin qu\'il veut','va tout droit : devant, derrière, à gauche, à droite','va partout, tout droit et en diagonale : c\'est la plus forte','avance d\'une seule case. Protège-le bien !'];
-let C=null;try{C=JSON.parse(localStorage.getItem('rvb_cup')||'null');if(C?.v!==7)C=null}catch(e){}
-const save=()=>{try{C?localStorage.setItem('rvb_cup',JSON.stringify(C)):localStorage.removeItem('rvb_cup')}catch(e){}};
+const CLE={echecs:'rvb_cup',foot:'rvb_cupf'},lit=k=>{try{const c=JSON.parse(localStorage.getItem(CLE[k])||'null');return c?.v===7?c:null}catch(e){return null}};
+let mode='echecs',C=lit(mode);const foot=()=>mode==='foot';
+const save=()=>{try{C?localStorage.setItem(CLE[mode],JSON.stringify(C)):localStorage.removeItem(CLE[mode])}catch(e){}};
+function choisis(k){if(mode===k)return;if(C?.encore){delete C.encore;save()}jeton++;pense=false;sur=false;res='';P=null;mode=k;C=lit(k);vuTab=true}
+// niveau des robots du foot à chaque tour
+const NIVF={facile:['facile','facile','normal'],normal:['facile','normal','difficile'],difficile:['normal','difficile','difficile']};
 // « me » = toi, « rv » = le numéro 1 d'en face : le tableau reste juste même si tu changes de clan
 const who=k=>k==='me'?[R.me(),0]:k==='rv'?[1-R.me(),0]:[+k[0],+k[1]],face=k=>R.sprite(...who(k),1),nm=k=>R.esc(R.nm(...who(k))),toi=k=>nm(k)+(k==='me'?' (toi)':'');
 const cups=()=>R.bank.cups||=[0,0,0];
@@ -38,17 +42,20 @@ function fini(f){ // f : mat, pat, rep, 50, peu ou abandon
     if(a===b){const n=1-C.g.first;nouveau(n);res=`<h2>Égalité !</h2><p>${q}, et vous avez autant de points. On rejoue !</p>${or}<button class="go" data-cup="suite">Rejouer</button>`;C.encore=1;P=null;R.tone([[400,0,.2],[400,.25,.2]],'triangle');dessine();return}
     win=a>b;t=win?'Tu gagnes aux points !':'Perdu aux points';x=`${q}. Tes pièces valent ${a} points, celles de ${nm(r)} ${b}.`}
   const gain=win?R.award():'',o=tour();R.log('echecs',{w:win?1:0,t,x:`${o}. ${x}`,cup:1});const ps=R.passStars(win?2:1);
-  // la suite du tableau
+  avance(win,r);
+  const go=C.done?'Voir le podium':win?`${tour()} !`:'Jouer pour la 3e place';
+  res=`<h2>${t}</h2><p>${x}</p>${or}${gain}${ps}<button class="go" data-cup="suite">${go}</button>`;
+  R.tone(win?[[523,0,.2],[659,.18,.2],[784,.36,.5]]:[[300,0,.2],[220,.2,.4]],'triangle');anime=true;dessine();
+}
+function avance(win,r){ // la suite du tableau
   if(C.round===0){C.W1=[win?'me':r,hasard(C.S[2],C.S[3])[0],hasard(C.S[4],C.S[5])[0],hasard(C.S[6],C.S[7])[0]];if(win)C.round=1;else{const[a,b]=hasard(C.W1[0],C.W1[1]),[c,d]=hasard(C.W1[2],C.W1[3]);C.W2=[a,c];const[p,q]=hasard(a,c);C.pod=[p,q,hasard(b,d)[0]];place(4)}}
   else if(C.round===1){const[c,d]=hasard(C.W1[2],C.W1[3]);C.W2=[win?'me':r,c];C.L2=d;C.L1=win?r:'me';C.petite=!win;C.round=2}
   else if(C.petite){const[p,q]=hasard(...C.W2);C.pod=[p,q,win?'me':r];place(win?2:3)}
   else{C.pod=win?['me',r]:[r,'me'];C.pod.push(hasard(C.L1,C.L2)[0]);place(win?0:1)}
-  C.g=null;save();const go=C.done?'Voir le podium':win?`${tour()} !`:'Jouer pour la 3e place';
-  res=`<h2>${t}</h2><p>${x}</p>${or}${gain}${ps}<button class="go" data-cup="suite">${go}</button>`;
-  R.tone(win?[[523,0,.2],[659,.18,.2],[784,.36,.5]]:[[300,0,.2],[220,.2,.4]],'triangle');anime=true;dessine();
+  C.g=null;save();
 }
 function place(n){C.done=true;C.place=n;const v=C.won=PRIZE[C.level][n]||0;if(n<3){R.bank.coins+=v;cups()[n]++;R.saveBank()}
-  R.log('cup',{w:n?0:1,t:n===4?'Éliminé en quart de finale':n?`Tu finis ${n+1}e sur 8`:'Champion d\'échecs !',x:`Tournoi d'échecs, difficulté ${C.level}.`,c:v})}
+  R.log('cup',{w:n?0:1,t:n===4?'Éliminé en quart de finale':n?`Tu finis ${n+1}e sur 8`:foot()?'Champion de Turbo Foot !':'Champion d\'échecs !',x:`Tournoi ${foot()?'de Turbo Foot':"d'échecs"}, difficulté ${C.level}.`,c:v})}
 // ---------- dessin ----------
 let vue=0; // le camp en bas, gardé pour l'écran de fin
 const perdues=t=>{const n=[0,8,2,2,2,1,0],g=t?-1:1;for(const p of P.b)if(p*g>0)n[p*g]--;return[5,4,3,2,1].flatMap(p=>Array(Math.max(0,n[p])).fill(p))};
@@ -84,25 +91,30 @@ const REGLES=[['Le but',['Attrape le <b>roi</b> adverse ! Quand il est attaqué,
   ['Les pièces d\'or',['Chaque pièce que tu prends te donne des points, et <b>1 point = 10 pièces</b> !','Pion : <b>10</b>. Cavalier et fou : <b>30</b>. Tour : <b>50</b>. Dame : <b>90</b>.','Tu les reçois à la fin du match, même si tu perds.']],
   ['Le tournoi',['<b>8 joueurs</b> : quart de finale, demi-finale, finale. Si tu perds en demi-finale, tu joues pour la 3e place.','Match nul : celui dont les pièces valent le plus de points gagne. En cas d\'égalité, on rejoue.','<b>Conseil</b> : le jeu te montre un bon coup. Ton <b>esprit</b> te donne 1, 2 ou 3 conseils de plus à chaque match.','Tu peux quitter et revenir : ton match est gardé.']]];
 const cup=R.cup={
-  live:false,result:()=>'',
+  live:false,
+  result(S){ // fin d'un match de Turbo Foot du tournoi
+    choisis('foot');if(!C||C.done)return'';const r=rival(),m=R.me();avance(S.score[m]>S.score[1-m],r);
+    return`<p class="cupline">${C.done?C.place===4?'Éliminé en quart de finale.':`<b>Tu finis ${PLACE[C.place]||'4e'} du tournoi${C.won?` : +${C.won} pièces`:''} !</b>`:C.petite?'Il te reste le match pour la 3e place !':`<b>Qualifié ! Prochain match : ${tour().toLowerCase()}.</b>`}</p>`},
   show(){
     jeton++;pense=false;sur=false;
     $('cupt').innerHTML=[0,1,2].map(n=>`<span>${medal(n,30)}${cups()[n]}</span>`).join('');
-    if(res&&C){dessine();return}res='';
-    if(C?.g&&!vuTab){if(!P||P.L!==C.g.L)ouvre();C.adv=rival();dessine();if(P.t!==camp())robot();return}
+    if(res&&C&&!foot()){dessine();return}res='';
+    if(!foot()&&C?.g&&!vuTab){if(!P||P.L!==C.g.L)ouvre();C.adv=rival();dessine();if(P.t!==camp())robot();return}
     tableau();
   }
 };
 function tableau(){
-  const el=$('cupb');
-  if(!C){el.innerHTML=`<div class="cupin"><div><h2>Le tournoi d'échecs</h2><div class="eap">${[1,2,3,6,5,4].map((p,i)=>`<span>${piece(p,i%2?1-R.me():R.me())}</span>`).join('')}</div><ul><li><b>8 joueurs</b>, rouges contre bleus. Gagne <b>3 matchs</b> pour devenir champion !</li><li><b>Quart de finale</b>, <b>demi-finale</b>, <b>finale</b> : les robots sont de plus en plus forts.</li><li>Chaque pièce que tu prends te rapporte de l'or : <b>1 point = 10 pièces</b>.</li><li>Tu ne sais pas jouer ? Le jeu te montre <b>où chaque pièce peut aller</b>.</li><li>Ton <b>esprit</b> te donne des conseils en plus.</li></ul><button class="alt" data-cup="regles">Comment jouer aux échecs</button></div>
+  const el=$('cupb'),onglets=`<div class="ctab" role="group" aria-label="Choisir le tournoi">${[['echecs','Échecs'],['foot','Turbo Foot']].map(([k,n])=>`<button data-tour="${k}" aria-pressed="${k===mode}">${n}</button>`).join('')}</div>`;
+  if(!C&&foot()){el.innerHTML=onglets+`<div class="cupin"><div><h2>Le tournoi de Turbo Foot</h2><p>Le foot en voiture : roule, saute et vole avec le turbo pour envoyer le ballon géant dans le but !</p><div class="eap">${[0,1,2,3,4].map(i=>`<span>${R.sprite(R.me(),i,1)}</span>`).join('')}</div><ul><li><b>8 équipes</b>, chacune avec son capitaine. Tu conduis la tienne : gagne <b>3 matchs</b> pour soulever la coupe !</li><li><b>Quart de finale</b>, <b>demi-finale</b>, <b>finale</b> : des matchs de 2 minutes, à 2 contre 2, de plus en plus durs.</li><li>Chaque but de ton équipe rapporte <b>50 pièces</b>, en plus du prix.</li><li>Égalité ? C'est le <b>but en or</b>.</li></ul><div class="cte"><button class="go" data-cup="libre">S'entraîner (jeu libre)</button><button class="alt" data-cup="regles">Comment jouer</button></div></div>
+    <div class="go2"><label>Difficulté<select id="cuplv">${Object.entries(LVL).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label><div id="cuppz"></div><button class="go" data-cup="new">Commencer</button></div></div>`}
+  else if(!C)el.innerHTML=onglets+`<div class="cupin"><div><h2>Le tournoi d'échecs</h2><div class="eap">${[1,2,3,6,5,4].map((p,i)=>`<span>${piece(p,i%2?1-R.me():R.me())}</span>`).join('')}</div><ul><li><b>8 joueurs</b>, rouges contre bleus. Gagne <b>3 matchs</b> pour devenir champion !</li><li><b>Quart de finale</b>, <b>demi-finale</b>, <b>finale</b> : les robots sont de plus en plus forts.</li><li>Chaque pièce que tu prends te rapporte de l'or : <b>1 point = 10 pièces</b>.</li><li>Tu ne sais pas jouer ? Le jeu te montre <b>où chaque pièce peut aller</b>.</li><li>Ton <b>esprit</b> te donne des conseils en plus.</li></ul><button class="alt" data-cup="regles">Comment jouer aux échecs</button></div>
     <div class="go2"><label>Difficulté<select id="cuplv">${Object.entries(LVL).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label><div id="cuppz"></div><button class="go" data-cup="new">Commencer</button></div></div>`;
-    let lv='facile';try{lv=localStorage.getItem('rvb_cuplv')||lv}catch(e){}if(!LVL[lv])lv='facile';$('cuplv').value=lv;prizes();return}
+  if(!C){let lv='facile';try{lv=localStorage.getItem('rvb_cuplv')||lv}catch(e){}if(!LVL[lv])lv='facile';$('cuplv').value=lv;prizes();return}
   const li=(k,out)=>k?`<div class="${k==='me'?'moi':''}${out?' out':''}">${face(k)}<b>${toi(k)}</b></div>`:'<div class="vid"><b>?</b></div>',duo=(a,b,w)=>`<li>${li(a,w&&w!==a)}${li(b,w&&w!==b)}</li>`,S=C.S,A=C.W1||[],B=C.W2||[],ch=C.pod?.[0];
   const arbre=`<div class="arb"><section><h3>Quarts</h3><ol>${[0,1,2,3].map(i=>duo(S[2*i],S[2*i+1],A[i])).join('')}</ol></section><section><h3>Demi-finales</h3><ol>${[0,1].map(i=>duo(A[2*i],A[2*i+1],B[i])).join('')}</ol></section><section><h3>Finale</h3><ol>${duo(B[0],B[1],ch)}</ol>${C.petite?`<h3>3e place</h3><ol>${duo('me',C.L2,C.pod?.[2])}</ol>`:''}</section></div>`;
-  if(C.done){const n=C.place;el.innerHTML=`<div class="pod">${[1,0,2].map(q=>`<div class="p${q}">${face(C.pod[q])}<b>${nm(C.pod[q])}</b><div>${medal(q,54)}<span>${PLACE[q]}</span></div></div>`).join('')}</div>
-    <h2 class="ver">${n<3?`${n?'Bravo !':'Champion d\'échecs !'} Tu finis ${PLACE[n]} et tu gagnes ${C.won} pièces`:n===3?'Tu finis 4e, si près du podium ! Retente ta chance !':'Éliminé en quart de finale. Retente ta chance !'}</h2><div class="btns"><button class="go" data-cup="again">Nouveau tournoi</button></div>`+arbre;return}
-  const r=rival();el.innerHTML=`<div class="cupin">${arbre}<div class="go2"><h2>${tour()}</h2><div class="evs">${face('me')}<b>contre</b>${face(r)}</div><p>Ton adversaire : <b>${nm(r)}</b>. Difficulté : ${LVL[C.level]}.</p><p>Prix du podium : ${PRIZE[C.level].join(', ')} pièces.</p><button class="go" data-cup="play">${C.g?'Reprendre le match':'Jouer le match'}</button><button class="alt" data-cup="quit">${sur?'Sûr ? Touche encore':'Abandonner le tournoi'}</button></div></div>`;
+  if(C.done){const n=C.place;el.innerHTML=onglets+`<div class="pod">${[1,0,2].map(q=>`<div class="p${q}">${face(C.pod[q])}<b>${nm(C.pod[q])}</b><div>${medal(q,54)}<span>${PLACE[q]}</span></div></div>`).join('')}</div>
+    <h2 class="ver">${n<3?`${n?'Bravo !':foot()?'Champion de Turbo Foot !':'Champion d\'échecs !'} Tu finis ${PLACE[n]} et tu gagnes ${C.won} pièces`:n===3?'Tu finis 4e, si près du podium ! Retente ta chance !':'Éliminé en quart de finale. Retente ta chance !'}</h2><div class="btns"><button class="go" data-cup="again">Nouveau tournoi</button></div>`+arbre;return}
+  const r=rival();el.innerHTML=onglets+`<div class="cupin">${arbre}<div class="go2"><h2>${tour()}</h2><div class="evs">${face('me')}<b>contre</b>${face(r)}</div><p>${foot()?'L\'équipe de':'Ton adversaire :'} <b>${nm(r)}</b>. Difficulté : ${LVL[C.level]}.</p><p>Prix du podium : ${PRIZE[C.level].join(', ')} pièces.</p><button class="go" data-cup="play">${C.g?'Reprendre le match':'Jouer le match'}</button>${foot()?'<button class="alt" data-cup="libre">S\'entraîner (jeu libre)</button>':''}<button class="alt" data-cup="quit">${sur?'Sûr ? Touche encore':'Abandonner le tournoi'}</button></div></div>`;
 }
 const prizes=()=>{const v=$('cuplv').value;$('cuppz').innerHTML=PRIZE[v].map((p,n)=>`<p>${medal(n,34)}<span>${PLACE[n]}</span><b><i class="coin"></i>${p}</b></p>`).join('');try{localStorage.setItem('rvb_cuplv',v)}catch(e){}};
 $('cup').addEventListener('change',e=>{if(e.target.id==='cuplv')prizes()});
@@ -110,11 +122,14 @@ $('cup').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.sq){touche(+b.dataset.sq);return}
   if(b.dataset.pr){const m=promo?.find(m=>m[2]===+b.dataset.pr);if(m){P.joue(m);apres()}return}
+  if(b.dataset.tour){choisis(b.dataset.tour);cup.show();document.querySelector(`[data-tour=${mode}]`)?.focus({preventScroll:true});return}
   const d=b.dataset.cup;if(!d)return;const s=sur;sur=false;
-  if(d==='regles')R.how('les échecs',REGLES);
+  if(d==='regles')foot()?R.how(R.games.turbo.short,R.games.turbo.help):R.how('les échecs',REGLES);
   else if(d==='new'){ // mon clan contre l'autre : 4 joueurs de chaque côté
     const o=1-R.me(),mel=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),A=mel([1,2,3,4].map(i=>R.me()+''+i)).slice(0,3),B=mel(['rv',...[1,2,3,4].map(i=>o+''+i)]).slice(0,4);
     C={v:7,level:$('cuplv').value,round:0,S:['me',B[0],A[0],B[1],A[1],B[2],A[2],B[3]]};save();vuTab=true;cup.show();scrollTo(0,0)}
+  else if(d==='play'&&foot()){R.go('turbo',null,{players:'1',level:NIVF[C.level][C.round],time:'2',n:'2'});cup.live=true}
+  else if(d==='libre')R.go('turbo',null,{players:'libre'});
   else if(d==='play'){vuTab=false;if(!C.g)nouveau(C.round===1?1:0);cup.show();scrollTo(0,0)}
   else if(d==='tab'){vuTab=true;cup.show()}
   else if(d==='suite'){res='';if(C.encore){delete C.encore;vuTab=false}else{vuTab=true;P=null}save();cup.show();scrollTo(0,0)}
@@ -124,7 +139,7 @@ $('cup').addEventListener('click',e=>{
   else if(d==='tip'&&P&&!pense&&C.g.tip>0){tip=reflechis(P,{d:3,ms:500});C.g.tip--;save();sel=tip[0];leg=P.legaux().filter(m=>m[0]===sel);info=`Conseil : ${NOM[Math.abs(P.b[sel])].toLowerCase()} peut aller sur la case verte.`;R.tone([[880,0,.08],[1175,.08,.12]],'triangle');dessine()}
   else if(d==='undo'&&P&&!pense&&C.g.undo>0&&P.L.length>1){P.annule();P.annule();C.g.L=P.L;C.g.undo--;save();sel=-1;leg=[];tip=promo=null;info='Coup annulé. À toi de rejouer !';dessine()}
 });
-R.coupe={get P(){return P},get C(){return C},fini,camp}; // pour les tests
-$('bcup').onclick=()=>{vuTab=!C?.g;R.go('cup')};$('cuph').onclick=()=>R.home();
-$('bcupi').innerHTML=medal(0,58);
+R.coupe={get P(){return P},get C(){return C},fini,camp,choisis}; // pour les tests
+$('bcup').onclick=()=>{choisis('echecs');vuTab=!C?.g;R.go('cup')};$('bcupf').onclick=()=>{choisis('foot');R.go('cup')};$('cuph').onclick=()=>R.home();
+$('bcupi').innerHTML=$('bcupfi').innerHTML=medal(0,58);
 }

@@ -1,7 +1,7 @@
 // L'historique : les 100 dernières parties, et les totaux par jeu. Enregistré dans ce navigateur (rvb_hist)
 {
 const $=i=>document.getElementById(i),R=window.RVB,KEEP=100;
-const GAMES={quiz:['Quiz','#7a2fd0'],foot:['Foot','#1f7a34'],karts:['Karts','#b3470f'],plateforme:['Plateforme','#1b6fa8'],guerre:['Guerre','#b01822'],ile:['Battle Royale','#1c1330'],echecs:['Échecs','#0b6b5c'],cup:['Compétition','#8a5a00']};
+const GAMES={quiz:['Quiz','#7a2fd0'],foot:['Foot','#1f7a34'],turbo:['Turbo Foot','#0f7d86'],karts:['Karts','#b3470f'],plateforme:['Plateforme','#1b6fa8'],guerre:['Guerre','#b01822'],ile:['Battle Royale','#1c1330'],echecs:['Échecs','#0b6b5c'],cup:['Compétition','#8a5a00']};
 const plain=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim();
 let H={L:[],T:{}},f='',ask=false,from=0;
 try{const s=JSON.parse(localStorage.getItem('rvb_hist'));if(Array.isArray(s?.L)&&s.T)H=s}catch(e){}
