@@ -447,7 +447,10 @@ const D=[
 ["Pourquoi le Kraken perd toujours à cache-cache ?", "Why does the Kraken always lose at hide-and-seek?", "¿Por qué el Kraken siempre pierde al escondite?", "Waarom verliest de Kraken altijd met verstoppertje?", "لماذا يخسر الكراكن دائمًا في لعبة الغميضة؟"],
 ["Ses tentacules dépassent !", "His tentacles stick out!", "¡Se le ven los tentáculos!", "Zijn tentakels steken uit!", "لأن مجساته تظهر!"],
 ["Que dit le ballon après le match ?", "What does the ball say after the match?", "¿Qué dice el balón después del partido?", "Wat zegt de bal na de wedstrijd?", "ماذا تقول الكرة بعد المباراة؟"],
-["Aïe, aïe, aïe !", "Ow, ow, ow!", "¡Ay, ay, ay!", "Au, au, au!", "آخ، آخ، آخ!"]
+["Aïe, aïe, aïe !", "Ow, ow, ow!", "¡Ay, ay, ay!", "Au, au, au!", "آخ، آخ، آخ!"],
+["Nouveau jeu : RedBlue Cartes", "New game: RedBlue Cartes", "Nuevo juego: RedBlue Cartes", "Nieuw spel: RedBlue Cartes", "لعبة جديدة: RedBlue Cartes"],
+["Un jeu tout calme. Ouvre des paquets gratuits et collectionne des créatures rigolotes : il y a 1 200 000 cartes, de Commune à Ultime !", "A very calm game. Open free packs and collect funny creatures: there are 1,200,000 cards, from Common to Ultimate!", "Un juego muy tranquilo. Abre sobres gratis y colecciona criaturas divertidas: ¡hay 1.200.000 cartas, de Común a Suprema!", "Een heel rustig spel. Open gratis pakjes en verzamel grappige wezentjes: er zijn 1.200.000 kaarten, van Gewoon tot Ultiem!", "لعبة هادئة جدًا. افتح الحزم المجانية واجمع مخلوقات مضحكة: هناك 1,200,000 بطاقة، من العادية إلى الخارقة!"],
+["Ouvrir des paquets", "Open packs", "Abrir sobres", "Pakjes openen", "افتح الحزم"]
 ];
 const L=['fr','en','es','nl','ar'],LOC=['fr-FR','en-US','es-ES','nl-NL','en-US'],ET=[' et ',' and ',' y ',' en ',' و'];
 let n=0;try{n=Math.max(0,L.indexOf(localStorage.redblue_langue))}catch(e){}
