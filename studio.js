@@ -121,7 +121,9 @@ function affiche(){
 
 // ---------- Ma chaîne : les abonnés et le classement (un jeu : les autres créateurs sont les héros du site) ----------
 const RIVAUX=[['La Légende',1,6000],['Kraken Danse',3,3500],['Gamer RedBlue',2,2000],['Prof Zinzin',4,1100],['Boss TV',5,600],['Bolide Bleu',8,300],['Bolide Rouge',7,140],['Ballon Rigolo',6,50]],PALIER=[[100,'Trophée de bronze','#d98a4a'],[1000,'Trophée d\'argent','#c9d2e0'],[5000,'Trophée d\'or','#ffd21f']];
-let CH=lit('redblue_chaine',{});CH={n:net(CH?.n,16),a:ent(CH?.a??1,1,PERSO.length-1),f:Math.max(0,Math.floor(+CH?.f)||0),sig:Array.isArray(CH?.sig)?CH.sig.map(String).slice(-150):[],mu:Array.isArray(CH?.mu)?CH.mu:[],q:(Array.isArray(CH?.q)?CH.q:[]).filter(x=>x&&x.g>0&&x.g<1e4&&x.d>0).map(x=>({i:String(x.i),d:+x.d,g:x.g|0,r:Math.max(0,x.r|0)}))};
+let CH=lit('redblue_chaine',{});CH={n:net(CH?.n,16),a:ent(CH?.a??1,1,PERSO.length-1),f:Math.max(0,Math.floor(+CH?.f)||0),sig:Array.isArray(CH?.sig)?CH.sig.map(String).slice(-150):[],mu:Array.isArray(CH?.mu)?CH.mu:[],q:(Array.isArray(CH?.q)?CH.q:[]).filter(x=>x&&x.g>0&&x.g<1e4&&x.d>0).map(x=>({i:String(x.i),d:+x.d,g:x.g|0,r:Math.max(0,x.r|0)})),w:(Array.isArray(CH?.w)?CH.w:[]).filter(x=>x&&x.g>0&&x.g<1e4).map(x=>({i:String(x.i),g:x.g|0}))};
+// plus la chaîne est grande, plus il faut de nouveaux shorts publics pour que les abonnés arrivent
+const besoin=()=>{const t=CH.f+CH.q.reduce((a,x)=>a+x.g-x.r,0);return t<100?1:t<1000?2:t<5000?3:5};
 const grand=n=>n.toLocaleString('fr-FR'),garderCh=()=>met('redblue_chaine',CH),coupeS=(c,z=34)=>`<svg viewBox="0 0 40 40" width="${z}" height="${z}" aria-hidden="true"><path d="M10 5h20v9q0 11-10 11T10 14zM10 8H4q0 9 8 10M30 8h6q0 9-8 10M17 25h6v5h5v5H12v-5h5z" fill="${c}" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/></svg>`;
 // combien d'abonnés rapporte un montage, et pourquoi
 function note(s){
@@ -130,9 +132,11 @@ function note(s){
   const x=s.s.filter(q=>q.x.trim()).length;if(x)L.push([x>1?`${x} textes`:'1 texte',x*6]);const e=new Set(s.s.map(q=>q.e).filter(Boolean)).size;if(e)L.push([e>1?`${e} effets`:'1 effet',e*6]);
   if(u(q=>q.v)>1)L.push(['Des héros qui bougent bien',(u(q=>q.v)-1)*6]);if(s.s.some(q=>q.a&&q.b))L.push(['Deux héros ensemble',10]);if(s.t!=='Mon short')L.push(['Un bon titre',10]);if(!CH.mu.includes(s.m))L.push(['Une musique que tu n\'avais pas encore prise',20]);return L;
 }
-function gagne(s){const L=note(s),g=L.reduce((a,x)=>a+x[1],0);CH.sig.push(JSON.stringify(s.s));CH.sig=CH.sig.slice(-150);if(!CH.mu.includes(s.m))CH.mu.push(s.m);CH.q.push({i:s.id,d:Date.now(),g,r:0});s.g=g;garderCh();return{L,g}}
+function gagne(s){const L=note(s),g=L.reduce((a,x)=>a+x[1],0);CH.sig.push(JSON.stringify(s.s));CH.sig=CH.sig.slice(-150);if(!CH.mu.includes(s.m))CH.mu.push(s.m);s.g=g;
+  const n=besoin(),T=Date.now();if(g<=2)CH.q.push({i:s.id,d:T,g,r:0});else{CH.w.push({i:s.id,g});if(CH.w.length>=n){for(const x of CH.w)CH.q.push({i:x.i,d:T,g:x.g,r:0});CH.w=[]}}
+  garderCh();chaine();return{L,g,m:CH.w.some(x=>x.i===s.id)?n-CH.w.length:0,n,w:CH.w.reduce((a,x)=>a+x.g,0)}}
 // les abonnés arrivent petit à petit : vite au début, puis de plus en plus doucement, même quand le site est fermé
-const venus=(x,n)=>{const a=(n-x.d)/1000;return a<0?0:a>900?x.g:Math.floor(x.g*(1-Math.exp(-a/170)))},recus=s=>{const x=CH.q.find(x=>x.i===s.id);return x?x.r:s.g};
+const venus=(x,n)=>{const a=(n-x.d)/1000;return a<0?0:a>900?x.g:Math.floor(x.g*(1-Math.exp(-a/170)))},recus=s=>{if(CH.w.some(x=>x.i===s.id))return 0;const x=CH.q.find(x=>x.i===s.id);return x?x.r:s.g};
 function arrive(debut){
   const n=Date.now(),av=CH.f;for(const x of CH.q){const v=venus(x,n);if(v>x.r){CH.f+=v-x.r;x.r=v}}CH.q=CH.q.filter(x=>x.r<x.g);const g=CH.f-av;if(!g)return;garderCh();chaine();
   for(const e of document.querySelectorAll('[data-ab]')){const q=MES.find(x=>x.id===e.dataset.ab);if(q)e.textContent=`+${recus(q)}`}
@@ -146,7 +150,8 @@ function chaine(){
   const p=PALIER.find(p=>CH.f<p[0]),d=PALIER[PALIER.indexOf(p)-1]?.[0]||0;$('cav').innerHTML=svgP(CH.a);$('cfa').textContent=grand(CH.f);$('cfm').textContent=CH.f>1?'abonnés':'abonné';
   $('cpr').style.width=p?(CH.f-d)/(p[0]-d)*100+'%':'100%';$('cpt').textContent=p?`Encore ${grand(p[0]-CH.f)} pour le ${p[1].toLowerCase()}`:'Tu as tous les trophées !';$('ctr').innerHTML=PALIER.map(x=>`<span class="${CH.f>=x[0]?'':'non'}" title="${x[1]} : ${grand(x[0])} abonnés">${coupeS(CH.f>=x[0]?x[2]:'#5a5170',44)}<small>${grand(x[0])}</small></span>`).join('');
   const T=[...RIVAUX,[CH.n||'Ma chaîne',CH.a,CH.f,1]].sort((a,b)=>b[2]-a[2]||(a[3]?1:-1));$('cla').innerHTML=T.map((x,i)=>`<li class="${x[3]?'moi':''}"><i>${i+1}</i><span class="po">${svgP(x[1])}</span><b>${esc(x[0])}${x[3]?' <small>(toi)</small>':''}</b><u>${grand(x[2])}</u></li>`).join('');
-  const at=CH.q.reduce((a,x)=>a+x.g-x.r,0);$('cat').textContent=at?'De nouveaux abonnés arrivent…':'Crée un nouveau short public pour en avoir plus.';
+  const at=CH.q.reduce((a,x)=>a+x.g-x.r,0);const n=besoin(),w=CH.w.length,att=CH.w.reduce((a,x)=>a+x.g,0);$('cat').textContent=at?'De nouveaux abonnés arrivent…':'';
+  $('cbe').innerHTML=`<b>${n>1?`Il faut ${n} nouveaux shorts publics pour avoir des abonnés`:'Fais un short public pour avoir des abonnés'}</b><div>${Array.from({length:n},(_,i)=>`<i class="${i<w?'ok':''}"></i>`).join('')}<span>${w} sur ${n}</span></div>${w?`<small>${grand(att)} abonnés attendent ${n-w>1?`tes ${n-w} prochains shorts`:'ton prochain short'} !</small>`:''}`;
 }
 function images(){
   $('cha').innerHTML=PERSO.map((q,i)=>i?`<button type="button" data-vk="avatar" data-k="${i}" aria-pressed="${i===CH.a}" aria-label="${q[0]}">${svgP(i,40)}</button>`:'').join('');
@@ -197,7 +202,7 @@ function peintE(){
 function range1(){
   E.t=$('ati').value;E.p=$('apu').checked;const s=propre(E);if(!s.id)s.id='m'+Date.now().toString(36);const G=s.p&&!s.g?gagne(s):null,i=MES.findIndex(x=>x.id===s.id);if(i<0)MES.unshift(s);else MES[i]=s;E=s;joueE(false);const ok=range();fil='mes';affiche();
   $('afo').hidden=true;$('afi').hidden=false;$('afh').textContent=ok?'Ton short est prêt !':"Ton short est prêt, mais cet appareil n'a pas pu l'enregistrer.";
-  $('afp').textContent=s.p?'Il est public : copie le lien et envoie-le à tes amis. Tous ceux qui ont le lien peuvent le regarder.':'Il est privé : il reste seulement dans cet appareil. Personne d\'autre ne peut le voir.';$('afl').hidden=!s.p;$('afg').hidden=!G;if(G)$('afg').innerHTML=`<p class="gg">${G.g} abonnés\u00a0!</p><p>Ils vont arriver petit à petit. Regarde ta chaîne grandir !</p><ul>${G.L.map(([a,n])=>`<li>${a}<b>+${n}</b></li>`).join('')}</ul>`;$('afm').textContent='';$('afh').focus();$('atelier').scrollTop=0;
+  $('afp').textContent=s.p?'Il est public : copie le lien et envoie-le à tes amis. Tous ceux qui ont le lien peuvent le regarder.':'Il est privé : il reste seulement dans cet appareil. Personne d\'autre ne peut le voir.';$('afl').hidden=!s.p;$('afg').hidden=!G;if(G)$('afg').innerHTML=`<p class="gg">${G.g} abonnés\u00a0!</p><p>${G.m?`Ta chaîne grandit, alors il faut ${G.n} nouveaux shorts. Encore ${G.m} et tes ${grand(G.w)} abonnés arrivent !`:'Ils vont arriver petit à petit. Regarde ta chaîne grandir !'}</p><ul>${G.L.map(([a,n])=>`<li>${a}<b>+${n}</b></li>`).join('')}</ul>`;$('afm').textContent='';$('afh').focus();$('atelier').scrollTop=0;
 }
 function fermeE(){joueE(false);$('atelier').hidden=true;document.body.style.overflow='';barre();$('shorts').scrollIntoView()}
 $('atx').oninput=e=>{E.s[sc].x=e.target.value;if(!ej)et=Math.max(.5,et%E.s[sc].n)};$('ati').oninput=e=>{E.t=e.target.value};$('aob').oninput=e=>{E.o=+e.target.value;$('aot').textContent=mn(E.o);if(ej)joueE(true)};$('apu').onchange=$('apr').onchange=()=>{E.p=$('apu').checked};
